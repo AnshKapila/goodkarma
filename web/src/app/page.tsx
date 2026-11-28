@@ -231,17 +231,14 @@ export default function Home() {
             </div>
 
             <div className="relative z-10">
-              <span className="text-[11px] font-inter font-bold uppercase tracking-widest text-marigold bg-marigold/15 border border-marigold/30 px-3 py-1 rounded-full inline-block mb-3">
-                EVERYDAY EXPOSURE
-              </span>
-              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-editorial italic text-white leading-snug mt-2 max-w-[500px]">
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-editorial italic text-white leading-snug max-w-[500px]">
                 What's in Your Daily Routine?
               </h3>
             </div>
 
             <div className="relative z-10 pt-6">
               <p className="text-sm sm:text-base text-white/90 font-light leading-relaxed max-w-[540px]">
-                Skincare, fragrances and everyday personal-care products can be sources of exposure to certain chemicals. Learn how ingredients are assessed, why dose and frequency matter, and how to read product information more critically.
+                Daily personal-care products drive chemical exposure. Assess how ingredient toxicology, dose, and cumulative frequency determine biological risk.
               </p>
             </div>
           </div>
@@ -249,14 +246,11 @@ export default function Home() {
           {/* Card 02: Chemicals & Hormone Health */}
           <div className="group relative rounded-[20px] overflow-hidden border border-border/60 lg:col-span-1 lg:row-span-1 min-h-[340px] p-7 sm:p-8 flex flex-col justify-between shadow-xs bg-[#FAF7F6] select-none">
             <div className="relative z-10">
-              <span className="text-[11px] font-inter font-bold uppercase tracking-widest text-mauve block mb-2">
-                ENDOCRINE SCIENCE
-              </span>
               <h3 className="text-xl sm:text-[22px] font-editorial italic text-ink leading-snug mb-3">
                 Chemicals & Hormone Health
               </h3>
               <p className="text-xs sm:text-[13px] text-muted-foreground font-light leading-relaxed">
-                Some chemicals can interfere with the body's hormone signalling. Learn how endocrine-disrupting chemicals are studied, where exposure can occur, and what the evidence tells us about potential health effects.
+                Endocrine-disrupting chemicals interfere with hormone signalling pathways, receptor binding, and long-term metabolic health.
               </p>
             </div>
           </div>
@@ -274,14 +268,11 @@ export default function Home() {
             </div>
 
             <div className="relative z-10">
-              <span className="text-[11px] font-inter font-bold uppercase tracking-widest text-sage block mb-2">
-                ENVIRONMENTAL SCIENCE
-              </span>
               <h3 className="text-xl sm:text-[22px] font-editorial italic text-white leading-snug mb-3">
                 Air Pollution & Human Health
               </h3>
               <p className="text-xs sm:text-[13px] text-white/85 font-light leading-relaxed">
-                PM2.5, nitrogen dioxide and other air pollutants affect more than the air we breathe. Explore how exposure influences human health and the skin.
+                Inhaled PM2.5 and nitrogen dioxide trigger systemic inflammation, oxidative stress, and cutaneous barrier degradation.
               </p>
             </div>
           </div>
@@ -289,16 +280,11 @@ export default function Home() {
           {/* Card 04: The Science of Everyday Exposure */}
           <div className="group relative rounded-[20px] overflow-hidden border border-[#485646]/80 lg:col-span-1 lg:row-span-1 min-h-[340px] p-7 sm:p-8 flex flex-col justify-between shadow-xs bg-[#485646] text-white select-none">
             <div className="relative z-10">
-              <div className="mb-2">
-                <span className="text-[11px] font-inter font-bold uppercase tracking-widest text-white/90 bg-white/15 px-2.5 py-0.5 rounded-full border border-white/20">
-                  TOXICOLOGY
-                </span>
-              </div>
               <h3 className="text-xl sm:text-[22px] font-editorial italic text-white leading-snug mb-3">
                 The Science of Everyday Exposure
               </h3>
               <p className="text-xs sm:text-[13px] text-white/90 font-light leading-relaxed">
-                People encounter substances through different routes and in different amounts. Explore how exposure, duration and chemical mixtures are evaluated, and why context matters when interpreting risk.
+                Evaluating toxicological risk depends on dermal absorption routes, exposure duration, and compound mixture synergy.
               </p>
             </div>
           </div>
@@ -306,14 +292,11 @@ export default function Home() {
           {/* Card 05: Environmental Releases & Pollution */}
           <div className="group relative rounded-[20px] overflow-hidden border border-border/60 lg:col-span-1 lg:row-span-1 min-h-[340px] p-7 sm:p-8 flex flex-col justify-between shadow-xs bg-[#FAF7F6] select-none">
             <div className="relative z-10">
-              <span className="text-[11px] font-inter font-bold uppercase tracking-widest text-sage block mb-2">
-                ENVIRONMENTAL IMPACT
-              </span>
               <h3 className="text-xl sm:text-[22px] font-editorial italic text-ink leading-snug mb-3">
                 What We Release Into the Environment
               </h3>
               <p className="text-xs sm:text-[13px] text-muted-foreground font-light leading-relaxed">
-                Chemical use doesn't end when a product leaves the factory. Explore how production, wastewater treatment and waste management influence what enters the wider environment.
+                Textile wastewater effluent, chemical persistence, and industrial disposal determine post-consumer environmental toxicity.
               </p>
             </div>
           </div>
