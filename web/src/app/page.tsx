@@ -107,9 +107,13 @@ export default function Home() {
             <Link href="/products" key={concern.title} className="group relative rounded-xl aspect-[3/4] flex flex-col justify-end items-start border border-border/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg cursor-pointer text-left overflow-hidden">
               <div className={`absolute inset-0 bg-cover ${concern.position || "bg-center"} transition-transform duration-700 ${concern.scale || "group-hover:scale-105"}`} style={{ backgroundImage: `url(${concern.img})` }} />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/40 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
-              <div className="relative z-10 p-6 md:p-8 w-full">
+              <div className="relative z-10 p-6 md:p-8 w-full flex flex-col justify-end items-start">
                 <span className="font-medium text-xl text-white mb-2 block">{concern.title}</span>
-                <span className="text-sm text-white/90 leading-relaxed font-light block">{concern.desc}</span>
+                <span className="text-sm text-white/90 leading-relaxed font-light block mb-4">{concern.desc}</span>
+                <div className="inline-flex flex-col items-start gap-1 text-white/90 group-hover:text-amber-200 transition-colors">
+                  <span className="text-xs uppercase tracking-widest font-semibold">Explore {concern.title}</span>
+                  <span className="h-[1.5px] w-6 bg-marigold transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-full" />
+                </div>
               </div>
             </Link>
           ))}

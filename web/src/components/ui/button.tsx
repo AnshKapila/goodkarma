@@ -11,7 +11,7 @@ const buttonVariants = cva(
       variant: {
         primary: "bg-marigold text-ink hover:bg-[#b57831]",
         secondary: "bg-transparent border-[1.5px] border-marigold text-marigold hover:bg-marigold/10",
-        tertiary: "bg-transparent text-ink underline-offset-4 hover:underline !p-0 !h-auto",
+        tertiary: "relative inline-flex flex-col items-start gap-1 bg-transparent text-ink hover:text-marigold !p-0 !h-auto font-medium transition-colors group/btn",
       },
       size: {
         default: "h-12 px-5 md:px-6 min-h-[48px] min-w-[44px]",
@@ -63,7 +63,25 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     // Determine size variant based on main variant (so tertiary doesn't get height/padding)
     const activeSize = variant === "tertiary" ? "tertiary" : size
 
-    const content = (
+    const isTertiary = variant === "tertiary"
+
+    const content = isTertiary ? (
+      <>
+        <span className="inline-flex items-center gap-1.5">
+          <span>{children}</span>
+          {IconComp && (
+            <IconComp 
+              className={cn(
+                "w-4 h-4 shrink-0", 
+                activeIcon === "arrow" && "group-hover:translate-x-1 group-hover/btn:translate-x-1 transition-transform duration-200"
+              )} 
+              strokeWidth={1.75} 
+            />
+          )}
+        </span>
+        <span className="h-[1.5px] w-6 bg-marigold transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-full group-hover/btn:w-full" />
+      </>
+    ) : (
       <>
         <span>{children}</span>
         {IconComp && (
