@@ -1,8 +1,9 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { ComparisonSlider } from "@/components/ComparisonSlider";
-import { SHOW_OEKO_TEX } from "@/config/features";
 import { CertificationsFloatingMarquee } from "@/components/home/CertificationsFloatingMarquee";
 
 export default function Home() {
@@ -18,8 +19,6 @@ export default function Home() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#1d1814]/90 via-[#1d1814]/30 to-transparent md:bg-gradient-to-r md:from-[#1d1814]/85 md:via-[#1d1814]/25 md:to-transparent" />
         </div>
-
-
 
         <div className="relative z-10 w-full max-w-[1400px] mx-auto mb-8 animate-in fade-in slide-in-from-bottom-8 duration-1000 ease-out">
           <div className="max-w-[800px] flex flex-col items-start">
@@ -42,7 +41,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. NEW The Difference (Problem/Situation) */}
+      {/* 2. What Touches Your Skin Shapes Your Skin */}
       <section className="px-6 max-w-[1400px] mx-auto w-full min-h-[110vh] flex items-center py-8">
         <div className="grid md:grid-cols-2 gap-16 md:gap-24 items-stretch w-full">
           <div className="text-left flex flex-col justify-center">
@@ -72,16 +71,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. Floating Certifications Marquee */}
-      <CertificationsFloatingMarquee />
-
-      {/* 4. Shop by Concern */}
+      {/* 3. Find Your Comfort (Category Section) */}
       <section className="px-6 max-w-[1400px] mx-auto w-full">
         <div className="flex flex-col items-center text-center mb-16">
           <h2 className="text-h2 font-editorial italic mb-4 text-ink">Find your comfort</h2>
           <p className="text-p1 text-muted-foreground">Formulated for the specific needs of your body.</p>
         </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
           {[
             { 
               title: "Daily Comfort", 
@@ -120,48 +116,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6.5 Skin Science Teaser */}
-      <section className="w-full bg-mauve text-white">
-        <div className="w-full flex flex-col md:flex-row items-center">
-          <div className="w-full md:w-1/2 aspect-square md:aspect-auto md:h-[700px] bg-[url('https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=800&auto=format&fit=crop')] bg-cover bg-center relative order-2 md:order-1">
-          </div>
-          <div className="w-full md:w-1/2 p-12 md:p-20 lg:p-24 flex-1 order-1 md:order-2 flex flex-col justify-center max-w-[700px] mx-auto">
-            <span className="text-white/80 font-inter font-bold text-xs uppercase tracking-widest mb-6 block">Skin Science</span>
-            <h2 className="text-h2 font-editorial italic text-white mb-8">
-              The science of breathing.
-            </h2>
-            <p className="text-p1 text-white/90 mb-10 font-light max-w-[450px]">
-              We design for the body's largest organ. Discover exactly how synthetic fabrics interact with your skin compared to pure, unblended organic cotton.
-            </p>
-            <Button href="/educate/skin-science" variant="primary" fullWidthMobile={true}>
-              Read the Research
-            </Button>
-          </div>
-        </div>
-      </section>
+      {/* 4. Certified (Floating Certifications Marquee) */}
+      <CertificationsFloatingMarquee />
 
-      {/* 7. "For sight of every new piece" (Natural Dyeing) */}
-      <section className="px-6 py-6 max-w-[1400px] mx-auto w-full">
-        <div className="bg-ink rounded-xl overflow-hidden text-white flex flex-col md:flex-row items-stretch shadow-xl">
-          <div className="p-8 md:p-14 lg:p-20 flex-1 flex flex-col justify-center">
-            <span className="text-marigold font-inter font-bold text-xs uppercase tracking-widest mb-6 block">Our Process</span>
-            <h2 className="text-h2 font-editorial italic mb-8 drop-shadow-sm">
-              Colours drawn <br /> directly from nature.
-            </h2>
-            <p className="text-p1 text-white/80 mb-10 max-w-[450px] font-light">
-              Marigold, Madder root, and Pomegranate. We use real ingredients to create our palette, ensuring no harmful chemicals ever touch your skin.
-            </p>
-            <Button href="/educate/natural-dyeing" variant="primary" fullWidthMobile={true}>
-              Explore the Dye Library
-            </Button>
-          </div>
-          <div className="w-full md:w-1/2 min-h-[420px] md:min-h-full aspect-square md:aspect-auto relative overflow-hidden bg-cover bg-center" style={{ backgroundImage: "url('/images/natural-dye-stack.jpg')" }}>
-            <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-ink via-ink/20 to-transparent opacity-80 md:opacity-50" />
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Products (The Collection) */}
+      {/* 5. The Collection */}
       <section className="px-6 max-w-[1400px] mx-auto w-full">
         <div className="flex justify-between items-end mb-12">
           <div>
@@ -197,7 +155,48 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Science Behind Everyday Life Bento Grid */}
+      {/* 6. Skin Science Teaser */}
+      <section className="w-full bg-mauve text-white">
+        <div className="w-full flex flex-col md:flex-row items-center">
+          <div className="w-full md:w-1/2 aspect-square md:aspect-auto md:h-[700px] bg-[url('https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=800&auto=format&fit=crop')] bg-cover bg-center relative order-2 md:order-1">
+          </div>
+          <div className="w-full md:w-1/2 p-12 md:p-20 lg:p-24 flex-1 order-1 md:order-2 flex flex-col justify-center max-w-[700px] mx-auto">
+            <span className="text-white/80 font-inter font-bold text-xs uppercase tracking-widest mb-6 block">Skin Science</span>
+            <h2 className="text-h2 font-editorial italic text-white mb-8">
+              The science of breathing.
+            </h2>
+            <p className="text-p1 text-white/90 mb-10 font-light max-w-[450px]">
+              We design for the body's largest organ. Discover exactly how synthetic fabrics interact with your skin compared to pure, unblended organic cotton.
+            </p>
+            <Button href="/educate/skin-science" variant="primary" fullWidthMobile={true}>
+              Read the Research
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Our Process (Natural Dyeing) */}
+      <section className="px-6 py-6 max-w-[1400px] mx-auto w-full">
+        <div className="bg-ink rounded-xl overflow-hidden text-white flex flex-col md:flex-row items-stretch shadow-xl">
+          <div className="p-8 md:p-14 lg:p-20 flex-1 flex flex-col justify-center">
+            <span className="text-marigold font-inter font-bold text-xs uppercase tracking-widest mb-6 block">Our Process</span>
+            <h2 className="text-h2 font-editorial italic mb-8 drop-shadow-sm">
+              Colours drawn <br /> directly from nature.
+            </h2>
+            <p className="text-p1 text-white/80 mb-10 max-w-[450px] font-light">
+              Marigold, Madder root, and Pomegranate. We use real ingredients to create our palette, ensuring no harmful chemicals ever touch your skin.
+            </p>
+            <Button href="/educate/natural-dyeing" variant="primary" fullWidthMobile={true}>
+              Explore the Dye Library
+            </Button>
+          </div>
+          <div className="w-full md:w-1/2 min-h-[420px] md:min-h-full aspect-square md:aspect-auto relative overflow-hidden bg-cover bg-center" style={{ backgroundImage: "url('/images/natural-dye-stack.jpg')" }}>
+            <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-ink via-ink/20 to-transparent opacity-80 md:opacity-50" />
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Science Behind Everyday Life Bento Grid (Beyond The Product) */}
       <section className="px-6 max-w-[1400px] mx-auto w-full">
         <div className="mb-10 max-w-[800px]">
           <span className="text-marigold font-inter font-bold text-xs uppercase tracking-widest mb-3 block">
@@ -213,9 +212,8 @@ export default function Home() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-[auto] lg:auto-rows-[340px]">
           
-          {/* Card 01: Air Pollution & Human Health (Featured Card: 2 cols x 2 rows on desktop - No link, eyebrow removed) */}
+          {/* Card 01: Air Pollution & Human Health */}
           <div className="group relative rounded-[20px] overflow-hidden border border-border/60 md:col-span-2 lg:col-span-2 lg:row-span-2 min-h-[440px] lg:min-h-[704px] p-8 md:p-10 lg:p-12 flex flex-col justify-between shadow-xs bg-ink select-none">
-            {/* Full-bleed authentic documentary image */}
             <div className="absolute inset-0 z-0 overflow-hidden">
               <img
                 src="/images/air-pollution-health.jpg"
@@ -223,7 +221,6 @@ export default function Home() {
                 className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transform-none"
                 loading="lazy"
               />
-              {/* Carefully tuned gradient scrim preserving atmospheric depth while ensuring pristine text contrast */}
               <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/65 to-ink/25" />
             </div>
 
@@ -240,7 +237,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Card 02: Chemicals & Hormone Health (Standard Card: 1 col x 1 row - No link, background removed) */}
+          {/* Card 02: Chemicals & Hormone Health */}
           <div className="group relative rounded-[20px] overflow-hidden border border-border/60 lg:col-span-1 lg:row-span-1 min-h-[340px] p-7 sm:p-8 flex flex-col justify-between shadow-xs bg-[#FAF7F6] select-none">
             <div className="relative z-10">
               <span className="text-[11px] font-inter font-bold uppercase tracking-widest text-mauve block mb-2">
@@ -255,9 +252,8 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Card 03: Personal-Care Product Exposure (Standard Card: 1 col x 1 row - No link) */}
+          {/* Card 03: Personal-Care Product Exposure */}
           <div className="group relative rounded-[20px] overflow-hidden border border-border/60 lg:col-span-1 lg:row-span-1 min-h-[340px] p-7 sm:p-8 flex flex-col justify-between shadow-xs bg-ink select-none">
-            {/* Realistic editorial photograph of skincare and personal-care products */}
             <div className="absolute inset-0 z-0 overflow-hidden">
               <img
                 src="/images/personal-care-exposure.jpg"
@@ -281,7 +277,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Card 04: The Science of Everyday Exposure (Standard Card: Solid green #485646 background fill - No link) */}
+          {/* Card 04: The Science of Everyday Exposure */}
           <div className="group relative rounded-[20px] overflow-hidden border border-[#485646]/80 lg:col-span-1 lg:row-span-1 min-h-[340px] p-7 sm:p-8 flex flex-col justify-between shadow-xs bg-[#485646] text-white select-none">
             <div className="relative z-10">
               <div className="mb-2">
@@ -298,7 +294,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Card 05: Environmental Releases & Pollution (Standard Card: 1 col x 1 row - No link, background removed) */}
+          {/* Card 05: Environmental Releases & Pollution */}
           <div className="group relative rounded-[20px] overflow-hidden border border-border/60 lg:col-span-1 lg:row-span-1 min-h-[340px] p-7 sm:p-8 flex flex-col justify-between shadow-xs bg-[#FAF7F6] select-none">
             <div className="relative z-10">
               <span className="text-[11px] font-inter font-bold uppercase tracking-widest text-sage block mb-2">
@@ -316,7 +312,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 8. Doctor Trust (Continuous Creative Banner) */}
+      {/* 9. Doctor Trust (In dialogue with clinicians) */}
       <section className="px-6 max-w-[1400px] mx-auto w-full">
         <div className="bg-[#485646] rounded-xl overflow-hidden text-white flex flex-col md:flex-row items-stretch justify-between shadow-xl relative min-h-[460px]">
           
@@ -340,19 +336,16 @@ export default function Home() {
 
           {/* Right: Creative Visual & Script Element */}
           <div className="w-full md:w-1/2 relative flex items-end justify-center md:justify-end self-stretch min-h-[380px] md:min-h-full overflow-hidden">
-            {/* Script Text Accent (matching Image 2's delicate handwritten aesthetic) */}
             <div className="absolute top-6 right-6 md:top-8 md:right-10 z-20 pointer-events-none">
               <span className="font-editorial italic text-xl md:text-2xl text-white/90 drop-shadow-sm block">
                 Pure science, gentle on skin ♡
               </span>
             </div>
 
-            {/* Doctor Portrait Image */}
             <div 
               className="w-full h-full min-h-[380px] md:min-h-[480px] bg-cover bg-[center_top] relative"
               style={{ backgroundImage: "url('/images/doctor-trust.jpg')" }}
             >
-              {/* Seamless feathering gradient into the continuous card background */}
               <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#485646] via-[#485646]/20 to-transparent opacity-90 md:opacity-60" />
             </div>
           </div>
@@ -360,7 +353,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 8.5 In Motion (Short Content) */}
+      {/* 10. In Motion (Short Content) */}
       <section className="px-6 max-w-[1400px] mx-auto w-full">
         <div className="flex justify-between items-end mb-12">
           <h2 className="text-h2 font-editorial italic text-ink">In Motion</h2>
@@ -369,7 +362,6 @@ export default function Home() {
           </Button>
         </div>
         
-        {/* Horizontal scroll on mobile, grid on desktop */}
         <div className="flex overflow-x-auto md:grid md:grid-cols-4 gap-6 pb-6 -mx-6 px-6 md:mx-0 md:px-0 snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {[
             "Breathability Test: Cotton vs Synthetic",
@@ -383,7 +375,6 @@ export default function Home() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
               
-              
               <div className="absolute inset-0 flex flex-col justify-between p-6">
                 <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 text-white self-end group-hover:bg-white group-hover:text-ink transition-colors duration-300">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className="ml-1"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
@@ -395,7 +386,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 9. Short Content (Recent thoughts / Blog) */}
+      {/* 11. Recent thoughts (Blog) */}
       <section className="px-6 max-w-[1400px] mx-auto w-full">
         <h2 className="text-h2 font-editorial italic text-ink mb-12 text-center md:text-left">Recent thoughts</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
