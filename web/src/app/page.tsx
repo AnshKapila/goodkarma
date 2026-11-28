@@ -212,27 +212,32 @@ export default function Home() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-[auto] lg:auto-rows-[340px]">
           
-          {/* Card 01: Air Pollution & Human Health */}
+          {/* Card 01: What's in Your Daily Routine? (Featured 2x2 Largest Card) */}
           <div className="group relative rounded-[20px] overflow-hidden border border-border/60 md:col-span-2 lg:col-span-2 lg:row-span-2 min-h-[440px] lg:min-h-[704px] p-8 md:p-10 lg:p-12 flex flex-col justify-between shadow-xs bg-ink select-none">
+            {/* Full-bleed authentic dermatological cleansing image */}
             <div className="absolute inset-0 z-0 overflow-hidden">
               <img
-                src="/images/air-pollution-health.jpg"
-                alt="Documentary photograph of an Indian city with atmospheric haze"
+                src="/images/daily-routine-cleanse.jpg"
+                alt="Woman gently washing her face with gentle natural lather, revealing clean healthy skin"
                 className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transform-none"
                 loading="lazy"
               />
+              {/* High contrast gradient scrim ensuring pristine editorial typography readability */}
               <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/65 to-ink/25" />
             </div>
 
             <div className="relative z-10">
+              <span className="text-[11px] font-inter font-bold uppercase tracking-widest text-marigold bg-marigold/15 border border-marigold/30 px-3 py-1 rounded-full inline-block mb-3">
+                EVERYDAY EXPOSURE
+              </span>
               <h3 className="text-2xl sm:text-3xl lg:text-4xl font-editorial italic text-white leading-snug mt-2 max-w-[500px]">
-                Air Pollution & Human Health
+                What's in Your Daily Routine?
               </h3>
             </div>
 
             <div className="relative z-10 pt-6">
               <p className="text-sm sm:text-base text-white/90 font-light leading-relaxed max-w-[540px]">
-                PM2.5, nitrogen dioxide and other air pollutants affect more than the air we breathe. Explore how exposure influences human health, what research suggests about the skin, and where scientific uncertainty remains.
+                Skincare, fragrances and everyday personal-care products can be sources of exposure to certain chemicals. Learn how ingredients are assessed, why dose and frequency matter, and how to read product information more critically.
               </p>
             </div>
           </div>
@@ -252,12 +257,12 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Card 03: Personal-Care Product Exposure */}
+          {/* Card 03: Air Pollution & Human Health (Standard 1x1 Card) */}
           <div className="group relative rounded-[20px] overflow-hidden border border-border/60 lg:col-span-1 lg:row-span-1 min-h-[340px] p-7 sm:p-8 flex flex-col justify-between shadow-xs bg-ink select-none">
             <div className="absolute inset-0 z-0 overflow-hidden">
               <img
-                src="/images/personal-care-exposure.jpg"
-                alt="Editorial photograph of skincare and personal care essentials on a wooden dressing shelf"
+                src="/images/air-pollution-health.jpg"
+                alt="Documentary photograph of an Indian city with atmospheric haze"
                 className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transform-none"
                 loading="lazy"
               />
@@ -265,14 +270,14 @@ export default function Home() {
             </div>
 
             <div className="relative z-10">
-              <span className="text-[11px] font-inter font-bold uppercase tracking-widest text-marigold block mb-2">
-                EVERYDAY EXPOSURE
+              <span className="text-[11px] font-inter font-bold uppercase tracking-widest text-sage block mb-2">
+                ENVIRONMENTAL SCIENCE
               </span>
               <h3 className="text-xl sm:text-[22px] font-editorial italic text-white leading-snug mb-3">
-                What's in Your Daily Routine?
+                Air Pollution & Human Health
               </h3>
               <p className="text-xs sm:text-[13px] text-white/85 font-light leading-relaxed">
-                Skincare, fragrances and everyday personal-care products can be sources of exposure to certain chemicals. Learn how ingredients are assessed, why dose and frequency matter, and how to read product information more critically.
+                PM2.5, nitrogen dioxide and other air pollutants affect more than the air we breathe. Explore how exposure influences human health and the skin.
               </p>
             </div>
           </div>
