@@ -3,6 +3,7 @@ import { Public_Sans, Baloo_2, Lora } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { BottomBlurGradient } from "@/components/ui/BottomBlurGradient";
 
 const publicSans = Public_Sans({
   variable: "--font-sans",
@@ -58,12 +59,13 @@ export default function RootLayout({
       lang="en"
       className={`${publicSans.variable} ${baloo.variable} ${lora.variable} antialiased`}
     >
-      <body className="min-h-[100dvh] flex flex-col font-sans">
+      <body className="min-h-[100dvh] flex flex-col font-sans relative">
         <Header />
         <main className="flex-1">
           {children}
         </main>
         <Footer />
+        <BottomBlurGradient />
       </body>
     </html>
   );

@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { ComparisonSlider } from "@/components/ComparisonSlider";
 import { SHOW_OEKO_TEX } from "@/config/features";
+import { CertificationsFloatingMarquee } from "@/components/home/CertificationsFloatingMarquee";
 
 export default function Home() {
   return (
@@ -71,47 +72,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. Certifications Strip (Inline List) */}
-      <section className="px-6 max-w-[1400px] mx-auto w-full">
-        <div className="flex flex-col items-center gap-8 py-4">
-          <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12 w-full justify-center">
-            <span className="text-xl md:text-2xl font-editorial italic text-ink shrink-0">
-              Certified where it counts:
-            </span>
-            <div className="flex flex-wrap justify-center items-center gap-8 md:gap-14 opacity-90">
-              <div className="font-bold text-ink text-base md:text-lg tracking-widest uppercase flex items-center gap-3 group">
-                <div className="w-10 h-10 rounded-full bg-paper border border-border/40 p-1 flex items-center justify-center overflow-hidden shadow-2xs group-hover:scale-105 transition-transform">
-                  <img src="/images/certifications/gots-logo.png" alt="GOTS Certified" className="w-full h-full object-contain" />
-                </div>
-                <span>GOTS</span>
-              </div>
-              {SHOW_OEKO_TEX && (
-                <div className="font-bold text-ink text-base md:text-lg tracking-widest uppercase flex items-center gap-3 group">
-                  <div className="w-10 h-10 rounded-full bg-paper border border-border/40 p-1 flex items-center justify-center overflow-hidden shadow-2xs">
-                    <span className="text-xs font-bold">O</span>
-                  </div>
-                  <span>OEKO-TEX</span>
-                </div>
-              )}
-              <div className="font-bold text-ink text-base md:text-lg tracking-widest uppercase flex items-center gap-3 group">
-                <div className="w-10 h-10 rounded-full bg-paper border border-border/40 p-1 flex items-center justify-center overflow-hidden shadow-2xs group-hover:scale-105 transition-transform">
-                  <img src="/images/certifications/brsr-logo.png" alt="BRSR Reporting" className="w-full h-full object-contain rounded-full" />
-                </div>
-                <span>BRSR</span>
-              </div>
-              <div className="font-bold text-ink text-base md:text-lg tracking-widest uppercase flex items-center gap-3 group">
-                <div className="w-10 h-10 rounded-full bg-paper border border-border/40 p-1 flex items-center justify-center overflow-hidden shadow-2xs group-hover:scale-105 transition-transform">
-                  <img src="/images/certifications/vegan-mark.png" alt="Vegan Dye Certified" className="w-full h-full object-contain" />
-                </div>
-                <span>Vegan Dye</span>
-              </div>
-            </div>
-          </div>
-          <Button href="/educate/certifications" variant="secondary">
-            View All Standards
-          </Button>
-        </div>
-      </section>
+      {/* 3. Floating Certifications Marquee */}
+      <CertificationsFloatingMarquee />
 
       {/* 4. Shop by Concern */}
       <section className="px-6 max-w-[1400px] mx-auto w-full">
