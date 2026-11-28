@@ -131,3 +131,67 @@
     will-change: transform;
   }
 }
+
+/* ==========================================================================
+   Framer-Grade Scroll Entry Animations (Namaste Studios & Luxevaro Style)
+   ========================================================================== */
+
+/* Only activate hidden entry state when client animation system is active */
+body.has-scroll-animations .scroll-entry {
+  opacity: 0;
+  transform: translateY(32px) scale(0.99);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+/* Active entered state when element scrolls into view */
+body.has-scroll-animations .scroll-entry.scroll-entered {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+}
+
+/* Staggered delay utility classes for fluid cascade */
+body.has-scroll-animations .scroll-delay-0 { transition-delay: 0ms; }
+body.has-scroll-animations .scroll-delay-75 { transition-delay: 75ms; }
+body.has-scroll-animations .scroll-delay-150 { transition-delay: 150ms; }
+body.has-scroll-animations .scroll-delay-225 { transition-delay: 225ms; }
+body.has-scroll-animations .scroll-delay-300 { transition-delay: 300ms; }
+body.has-scroll-animations .scroll-delay-375 { transition-delay: 375ms; }
+body.has-scroll-animations .scroll-delay-450 { transition-delay: 450ms; }
+
+/* Subtle horizontal entry variants */
+body.has-scroll-animations .scroll-entry-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+body.has-scroll-animations .scroll-entry-left.scroll-entered {
+  opacity: 1 !important;
+  transform: translateX(0) !important;
+}
+
+body.has-scroll-animations .scroll-entry-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+body.has-scroll-animations .scroll-entry-right.scroll-entered {
+  opacity: 1 !important;
+  transform: translateX(0) !important;
+}
+
+/* Respect user accessibility motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  body.has-scroll-animations .scroll-entry,
+  body.has-scroll-animations .scroll-entry-left,
+  body.has-scroll-animations .scroll-entry-right {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

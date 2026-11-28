@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BottomBlurGradient } from "@/components/ui/BottomBlurGradient";
+import { ScrollAnimationProvider } from "@/components/ui/ScrollAnimationProvider";
 
 const publicSans = Public_Sans({
   variable: "--font-sans",
@@ -66,6 +67,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <BottomBlurGradient />
+        <ScrollAnimationProvider />
       </body>
     </html>
   );
