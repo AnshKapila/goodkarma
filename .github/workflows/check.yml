@@ -1,0 +1,27 @@
+# Typecheck and build the storefront on every push and pull request.
+# Hostinger deploys the `deploy` branch on its own; this check shows a red ✗ on
+# GitHub if a push wouldn't build, so you can fix it before (or right after) it ships.
+name: Check storefront
+
+on:
+  push:
+    branches: [main, deploy]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      # No WooCommerce env vars here: catalog pages build without products.
+      - run: npm run build

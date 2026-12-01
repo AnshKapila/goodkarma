@@ -5,6 +5,8 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BottomBlurGradient } from "@/components/ui/BottomBlurGradient";
 import { ScrollAnimationProvider } from "@/components/ui/ScrollAnimationProvider";
+import { CartProvider } from "@/components/cart/CartProvider";
+import { CartDrawer } from "@/components/cart/CartDrawer";
 
 const publicSans = Public_Sans({
   variable: "--font-sans",
@@ -61,11 +63,14 @@ export default function RootLayout({
       className={`${publicSans.variable} ${baloo.variable} ${lora.variable} antialiased`}
     >
       <body className="min-h-[100dvh] flex flex-col font-sans relative">
-        <Header />
-        <main className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <CartProvider>
+          <Header />
+          <main className="flex-1">
+            {children}
+          </main>
+          <Footer />
+          <CartDrawer />
+        </CartProvider>
         <BottomBlurGradient />
         <ScrollAnimationProvider />
       </body>

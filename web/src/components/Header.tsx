@@ -4,10 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X, ChevronDown, ShoppingBag, User } from "lucide-react";
+import { useCart } from "@/components/cart/CartProvider";
 
 export function Header() {
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const { cart, open: openCart } = useCart();
   
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -84,22 +86,22 @@ export function Header() {
             
             {/* E-commerce controls */}
             <div className={`flex items-center gap-4 ml-4 border-l pl-8 ${isBrightNav ? "border-border" : "border-white/30"}`}>
-              <a href="#" className={`hover:text-marigold transition-colors flex items-center gap-2 ${!isBrightNav && "text-white/90 hover:text-white"}`} aria-label="Account">
+              <Link href="/account" className={`hover:text-marigold transition-colors flex items-center gap-2 ${!isBrightNav && "text-white/90 hover:text-white"}`} aria-label="Your account">
                 <User className="w-[18px] h-[18px]" />
-              </a>
-              <a href="#" className={`hover:text-marigold transition-colors flex items-center gap-2 relative ${!isBrightNav && "text-white/90 hover:text-white"}`} aria-label="Cart">
+              </Link>
+              <button type="button" onClick={openCart} className={`hover:text-marigold transition-colors flex items-center gap-2 relative ${!isBrightNav && "text-white/90 hover:text-white"}`} aria-label={`Open bag, ${cart.itemsCount} items`}>
                 <ShoppingBag className="w-[18px] h-[18px]" />
-                <span className={`absolute -top-2 -right-2 text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center ${isBrightNav ? "bg-marigold text-white" : "bg-white text-ink"}`}>0</span>
-              </a>
+                <span className={`absolute -top-2 -right-2 text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center ${isBrightNav ? "bg-marigold text-white" : "bg-white text-ink"}`}>{cart.itemsCount}</span>
+              </button>
             </div>
           </nav>
 
           {/* Mobile Right Controls: Cart & Hamburger */}
           <div className="flex md:hidden items-center gap-4">
-            <a href="#" className={`transition-colors relative ${isBrightNav ? "text-ink" : "text-white"}`} aria-label="Cart">
+            <button type="button" onClick={openCart} className={`transition-colors relative ${isBrightNav ? "text-ink" : "text-white"}`} aria-label={`Open bag, ${cart.itemsCount} items`}>
               <ShoppingBag className="w-5 h-5" />
-              <span className={`absolute -top-1.5 -right-2 text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center ${isBrightNav ? "bg-marigold text-white" : "bg-white text-ink"}`}>0</span>
-            </a>
+              <span className={`absolute -top-1.5 -right-2 text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center ${isBrightNav ? "bg-marigold text-white" : "bg-white text-ink"}`}>{cart.itemsCount}</span>
+            </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className={`p-1.5 rounded-lg transition-colors ${isBrightNav ? "text-ink hover:bg-black/5" : "text-white hover:bg-white/10"}`}
@@ -194,6 +196,13 @@ export function Header() {
                   className="py-2 hover:text-marigold transition-colors"
                 >
                   Contact
+                </Link>
+                <Link
+                  href="/account"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="py-2 hover:text-marigold transition-colors flex items-center gap-2"
+                >
+                  <User className="w-5 h-5" /> Account
                 </Link>
               </nav>
             </div>

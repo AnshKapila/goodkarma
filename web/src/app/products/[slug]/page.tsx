@@ -1,11 +1,41 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { notFound } from "next/navigation";
+import { ArrowLeft, Check } from "lucide-react";
+import { ProductGallery } from "@/components/products/ProductGallery";
+import { ProductPurchase } from "@/components/products/ProductPurchase";
+import { SHOW_OEKO_TEX } from "@/config/features";
+import { getProductBySlug } from "@/lib/woo/catalog";
 
-export default async function ProductDisplayPage({ params }: { params: Promise<{ slug: string }> }) {
-  const resolvedParams = await params;
-  const name = resolvedParams.slug.split("-").map((word: string) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
-  
+type Props = { params: Promise<{ slug: string }> };
+
+const DEFAULT_COPY =
+  "Crafted from 100% GOTS certified organic cotton and naturally dyed with Earth's ingredients. Designed to let your skin breathe, free from synthetic stretch and harsh chemicals.";
+
+// Product copy is written by store admins in WooCommerce, so it's trusted HTML.
+const richText = "[&_p]:mb-4 [&_p:last-child]:mb-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-4 [&_li]:mb-1 [&_strong]:text-ink [&_a]:underline";
+
+function plain(html: string) {
+  return html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const product = await getProductBySlug((await params).slug);
+  if (!product) return { title: "Product not found | Good Karma" };
+  const description = plain(product.shortDescription || product.description).slice(0, 160) || DEFAULT_COPY;
+  return {
+    title: `${product.name} | Good Karma`,
+    description,
+    openGraph: { title: product.name, description, images: product.images.slice(0, 1).map((i) => i.src) },
+  };
+}
+
+export default async function ProductDisplayPage({ params }: Props) {
+  const product = await getProductBySlug((await params).slug);
+  if (!product) notFound();
+
+  const lead = product.shortDescription || (!product.description ? `<p>${DEFAULT_COPY}</p>` : "");
+
   return (
     <div className="flex flex-col w-full pb-32">
       <section className="px-6 pt-12 md:pt-16 max-w-[1400px] mx-auto w-full">
@@ -18,59 +48,22 @@ export default async function ProductDisplayPage({ params }: { params: Promise<{
 
         <div className="grid md:grid-cols-2 gap-12 lg:gap-20">
           {/* Left: Gallery */}
-          <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
-            <div className="aspect-[4/5] bg-paper rounded-xl overflow-hidden border border-border/40 relative group bg-[url('https://images.unsplash.com/photo-1571513722275-4b41940f54b8?q=80&w=800&auto=format&fit=crop')] bg-cover bg-center">
-            </div>
-            {/* Thumbnails */}
-            <div className="grid grid-cols-4 gap-4">
-              {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="aspect-square bg-paper rounded-xl border border-border/40 cursor-pointer hover:border-marigold transition-colors bg-[url('https://images.unsplash.com/photo-1571513722275-4b41940f54b8?q=80&w=800&auto=format&fit=crop')] bg-cover bg-center" />
-              ))}
-            </div>
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
+            <ProductGallery images={product.images} name={product.name} />
           </div>
 
           {/* Right: Details */}
           <div className="flex flex-col pt-4 md:pt-10 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200">
-            <h1 className="text-h2 font-editorial italic text-ink mb-4">{name || "Organic Cotton Essential"}</h1>
-            <span className="text-xl font-medium text-ink mb-8 block">$45</span>
+            <h1 className="text-h2 font-editorial italic text-ink mb-4">{product.name}</h1>
 
-            <p className="text-p1 text-muted-foreground font-light mb-10 leading-relaxed">
-              Crafted from 100% GOTS certified organic cotton and naturally dyed with Earth's ingredients. 
-              Designed to let your skin breathe, free from synthetic stretch and harsh chemicals.
-            </p>
+            <ProductPurchase product={product} />
 
-            {/* Colors */}
-            <div className="mb-8">
-              <span className="text-sm font-bold text-ink uppercase tracking-widest mb-4 block">Color — Madder Rose</span>
-              <div className="flex gap-4">
-                <div className="w-10 h-10 rounded-full border-2 border-ink p-1 cursor-pointer">
-                  <div className="w-full h-full rounded-full bg-[#A4777E]" />
-                </div>
-                <div className="w-10 h-10 rounded-full border-2 border-transparent hover:border-border p-1 cursor-pointer transition-colors">
-                  <div className="w-full h-full rounded-full bg-[#C98637]" />
-                </div>
-                <div className="w-10 h-10 rounded-full border-2 border-transparent hover:border-border p-1 cursor-pointer transition-colors">
-                  <div className="w-full h-full rounded-full bg-[#F5F2ED] border border-border/50" />
-                </div>
-              </div>
-            </div>
-
-            {/* Sizes */}
-            <div className="mb-10">
-              <div className="flex justify-between items-center mb-4">
-                <span className="text-sm font-bold text-ink uppercase tracking-widest">Size</span>
-                <Link href="#" className="text-sm text-muted-foreground hover:text-ink transition-colors underline underline-offset-4 decoration-border">Size Guide</Link>
-              </div>
-              <div className="grid grid-cols-4 gap-3">
-                {['XS', 'S', 'M', 'L', 'XL', 'XXL'].map(size => (
-                  <button key={size} className="py-3 rounded-xl border border-border text-sm font-medium hover:border-ink hover:bg-ink hover:text-white transition-colors">
-                    {size}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <Button variant="primary" icon="bag" fullWidthMobile={true}>Add to Bag</Button>
+            {lead && (
+              <div
+                className={`text-p1 text-muted-foreground font-light mt-10 leading-relaxed ${richText}`}
+                dangerouslySetInnerHTML={{ __html: lead }}
+              />
+            )}
 
             {/* Certifications & Features */}
             <div className="mt-12 flex flex-col gap-5 border-t border-border/40 pt-10">
@@ -86,14 +79,25 @@ export default async function ProductDisplayPage({ params }: { params: Promise<{
                 </div>
                 <p className="text-sm text-muted-foreground"><span className="text-ink font-medium">Naturally Dyed.</span> Colors extracted from plants and minerals, 100% cruelty-free.</p>
               </div>
-              <div className="flex items-start gap-4">
-                <div className="w-6 h-6 rounded-full bg-paper flex items-center justify-center shrink-0 mt-0.5">
-                  <Check className="w-3 h-3 text-sage" />
+              {SHOW_OEKO_TEX && (
+                <div className="flex items-start gap-4">
+                  <div className="w-6 h-6 rounded-full bg-paper flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-3 h-3 text-sage" />
+                  </div>
+                  <p className="text-sm text-muted-foreground"><span className="text-ink font-medium">OEKO-TEX Standard 100.</span> Rigorously tested to be free of harmful substances.</p>
                 </div>
-                <p className="text-sm text-muted-foreground"><span className="text-ink font-medium">OEKO-TEX Standard 100.</span> Rigorously tested to be free of harmful substances.</p>
-              </div>
+              )}
             </div>
 
+            {product.description && (
+              <div className="mt-12 border-t border-border/40 pt-10">
+                <h2 className="text-sm font-bold text-ink uppercase tracking-widest mb-4">Details</h2>
+                <div
+                  className={`text-p2 text-muted-foreground leading-relaxed ${richText}`}
+                  dangerouslySetInnerHTML={{ __html: product.description }}
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>
