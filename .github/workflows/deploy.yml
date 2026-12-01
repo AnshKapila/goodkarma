@@ -1,0 +1,73 @@
+# Ships the storefront to begoodweargood.com on every push to the `deploy` branch.
+#
+#   1. check  – typecheck + build here first; a broken push never reaches Hostinger.
+#   2. deploy – zip web/ (tracked files only: no node_modules, no .env), upload it
+#               with the Hostinger API, start a Hostinger build, wait for it, then
+#               confirm the live site serves this commit (public/version.txt).
+#
+# Needs one repository secret: HOSTINGER_API_TOKEN (hPanel → Profile → API, created
+# on the Hostinger account that owns begoodweargood.com). Env vars such as WC_URL
+# stay in hPanel; they are never in this repo or this workflow.
+name: Deploy storefront
+
+on:
+  push:
+    branches: [deploy]
+  workflow_dispatch: # "Run workflow" button on GitHub (pick the deploy branch) to redeploy
+
+concurrency:
+  group: hostinger-deploy # Hostinger runs one build at a time; queue, never cancel mid-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run build
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      SITE_DOMAIN: begoodweargood.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Package web/
+        run: |
+          site="$RUNNER_TEMP/site"
+          mkdir -p "$site"
+          git archive --format=tar HEAD:web | tar -x -C "$site"
+          echo "$GITHUB_SHA" > "$site/public/version.txt"
+          (cd "$site" && zip -qrX "$RUNNER_TEMP/goodkarma-web.zip" .)
+          ls -lh "$RUNNER_TEMP/goodkarma-web.zip"
+
+      - name: Deploy to Hostinger
+        env:
+          HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          if [ -z "$HOSTINGER_API_TOKEN" ]; then
+            echo "::error::Add the HOSTINGER_API_TOKEN repository secret (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          node .github/scripts/hostinger-deploy.mjs "$RUNNER_TEMP/goodkarma-web.zip" "$GITHUB_SHA" "${COMMIT_MESSAGE%%$'\n'*}"

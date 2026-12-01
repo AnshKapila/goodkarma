@@ -150,10 +150,22 @@ on/off at WooCommerce → Settings → Emails → *New account*.
 
 ## Updating the site
 
-### Automatic (GitHub → Hostinger)
+### Automatic (GitHub Actions → Hostinger API)
 
-The Node.js app is connected to this GitHub repo's **`deploy`** branch. Every push
-to `deploy` makes Hostinger pull, build and restart the site (about 2–4 minutes).
+Every push to the **`deploy`** branch runs the *Deploy storefront* GitHub Action
+(`.github/workflows/deploy.yml`). It runs on GitHub, so no one's computer has to be on:
+
+1. **check**: typecheck and build. If this fails nothing is uploaded and the live
+   site is untouched.
+2. **deploy**: zips `web/` (tracked files only, so no `node_modules` or `.env`),
+   uploads it to the existing Node.js app through the Hostinger API, starts a
+   Hostinger build and waits for it. It then waits until
+   `https://begoodweargood.com/version.txt` shows the new commit, so a green ✓ means
+   the new version is actually serving. About 5–8 minutes in total.
+
+This is the same as *Upload website files → Redeploy* in hPanel, so the app, its
+domain and its environment variables stay as they are.
+
 Work happens on `main`. To release:
 
 ```bash
@@ -161,29 +173,29 @@ git checkout main && git pull
 git push origin main:deploy        # ship what's on main
 ```
 
-Watch it in hPanel → the Node.js app → **Deployments** (live build log). GitHub's
-*Check storefront* action also typechecks and builds every push to `main`/`deploy`
-and pull requests; a red ✗ there means the deploy will fail too. Fix it on `main` and push again.
+Or, without a terminal: on GitHub open a pull request from `main` into `deploy` and
+merge it. To redeploy the same code: GitHub → Actions → *Deploy storefront* →
+**Run workflow** → branch `deploy`.
 
-To roll back, revert the bad commit on `main` and push to `deploy` again. Hostinger
-has no one-click rollback.
+Watch it on GitHub → **Actions** (each run has a summary line). If the Hostinger
+build fails, the run prints the end of Hostinger's build log, and the previous
+version keeps serving. To roll back, revert the bad commit on `main` and push to
+`deploy` again.
 
-**Hostinger setup (once):** hPanel → Websites → Add website → Node.js web app →
-**Import Git repository** → connect GitHub (the repo owner installs the *Hostinger*
-GitHub App and gives it access to this repo) → pick the repo, then:
+**Setup (once):**
 
-| Setting | Value |
-|---|---|
-| Branch | `deploy` |
-| Root directory | `web` |
-| Framework | Next.js |
-| Node.js version | 22.x |
-| Build command | `npm run build` |
-| Start command | `npm start` |
+1. **Hostinger API token.** The Hostinger account *owner* logs in (not through
+   collaborator access) → hPanel → Profile → **API** → *New token*. Name it
+   `github-deploy` and give it an expiry (e.g. 1 year; renew it before then). The
+   token has the creator's access to the whole Hostinger account, so treat it like
+   a password: paste it only into the GitHub secret below.
+2. **GitHub secret.** The repo owner opens GitHub → repo **Settings → Secrets and
+   variables → Actions → New repository secret**, sets Name `HOSTINGER_API_TOKEN`,
+   pastes the token as the Value, and saves. Collaborators can't add secrets on a personal repo.
+3. Push to `deploy` (or *Run workflow*) and watch the run.
 
-Add the four environment variables (section 1), deploy, then point
-**begoodweargood.com** (and www) at this app. Environment variables survive redeploys.
-Changing one in hPanel triggers a redeploy by itself.
+Anyone with write access to the repo can change workflows, and so could use the
+token. Only give write access to people you'd trust with the hosting account.
 
 ### Manual (zip upload)
 
@@ -207,5 +219,7 @@ Upload `deploy/goodkarma-web.zip` to the Node.js app and redeploy. The zip skips
 | `TurbopackInternalError … node process exited before we could connect to it` | Hostinger's build sandbox doesn't allow Turbopack's helper processes. The `build` script uses `next build --webpack` for this reason. Keep that flag |
 | /account pages say *Accounts are not available right now* | The mu-plugin is missing or older than 1.1.0, or the REST API key is read-only. The Node.js app's runtime log shows the exact code (`rest_no_route` = plugin missing, `gk_forbidden` = key) |
 | Customer says they're locked out | They tried a wrong password 5 times; it clears after 15 minutes, or at once if they reset their password |
-| A push to `deploy` didn't start a build | hPanel → Deployments: check the branch is `deploy` and the GitHub connection says connected (not *Repository access missing*). The Hostinger GitHub App must still have access to the repo |
+| Deploy run fails with *Add the HOSTINGER_API_TOKEN repository secret* | The secret is missing or misnamed (setup step 2) |
+| Deploy run fails with *401* or *can't see the begoodweargood.com website* | The token expired, was deleted, or was made on a different Hostinger account. Create a new one (setup step 1) and update the secret |
+| Deploy run times out waiting for the site to serve the new commit | The Hostinger build finished but the app didn't restart on the new version. Check hPanel → the Node.js app → Deployments / runtime logs, and redeploy from there if needed |
 | Build fails with out-of-memory | Retry the deploy; if it persists, build locally and contact Hostinger about Node.js build limits |

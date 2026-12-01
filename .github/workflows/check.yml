@@ -1,11 +1,11 @@
-# Typecheck and build the storefront on every push and pull request.
-# Hostinger deploys the `deploy` branch on its own; this check shows a red ✗ on
-# GitHub if a push wouldn't build, so you can fix it before (or right after) it ships.
+# Typecheck and build the storefront on pushes to main and on pull requests, so a
+# red ✗ shows up before anything is released. (Pushes to `deploy` run the same
+# check inside deploy.yml, right before shipping.)
 name: Check storefront
 
 on:
   push:
-    branches: [main, deploy]
+    branches: [main]
   pull_request:
 
 jobs:
