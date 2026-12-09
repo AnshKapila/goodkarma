@@ -17,22 +17,24 @@ export function ScrollAnimationProvider() {
 
     // Helper to register elements for scroll animation
     const registerElements = () => {
-      // Find all sections and major structural containers
+      // Find all sections and major structural containers (skip elements with data-no-scroll-entry)
       const sections = document.querySelectorAll(
-        "main section, main > div, .editorial-section, footer"
+        "main section:not([data-no-scroll-entry]), main > div:not([data-no-scroll-entry]), .editorial-section:not([data-no-scroll-entry]), footer:not([data-no-scroll-entry])"
       );
 
       sections.forEach((section) => {
         // Tag the section itself
-        if (!section.classList.contains("scroll-entry-registered")) {
+        if (!section.classList.contains("scroll-entry-registered") && !section.hasAttribute("data-no-scroll-entry")) {
           section.classList.add("scroll-entry", "scroll-entry-registered");
         }
 
         // Tag section headers (eyebrow + h2 + description container)
         const header = section.querySelector(":scope > div:first-child, :scope > div > h2, :scope h2");
-        if (header && !header.classList.contains("scroll-entry-registered")) {
+        if (header && !header.classList.contains("scroll-entry-registered") && !header.closest("[data-no-scroll-entry]")) {
           const headerContainer = header.closest("div") || header;
-          headerContainer.classList.add("scroll-entry", "scroll-delay-0", "scroll-entry-registered");
+          if (!headerContainer.hasAttribute("data-no-scroll-entry")) {
+            headerContainer.classList.add("scroll-entry", "scroll-delay-0", "scroll-entry-registered");
+          }
         }
 
         // Tag grid children (cards, bento blocks, category items, collection items)
@@ -40,7 +42,7 @@ export function ScrollAnimationProvider() {
         grids.forEach((grid) => {
           const children = Array.from(grid.children);
           children.forEach((child, idx) => {
-            if (!child.classList.contains("scroll-entry-registered")) {
+            if (!child.classList.contains("scroll-entry-registered") && !child.hasAttribute("data-no-scroll-entry")) {
               const delayClass =
                 idx === 0
                   ? "scroll-delay-75"
@@ -59,7 +61,7 @@ export function ScrollAnimationProvider() {
         // Tag standalone CTA containers or prominent banner blocks
         const ctas = section.querySelectorAll(".flex.justify-center, .bento-card, .cta-container");
         ctas.forEach((cta) => {
-          if (!cta.classList.contains("scroll-entry-registered")) {
+          if (!cta.classList.contains("scroll-entry-registered") && !cta.hasAttribute("data-no-scroll-entry")) {
             cta.classList.add("scroll-entry", "scroll-delay-150", "scroll-entry-registered");
           }
         });

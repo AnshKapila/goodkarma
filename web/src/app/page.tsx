@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
@@ -7,15 +8,65 @@ import { ComparisonSlider } from "@/components/ComparisonSlider";
 import { CertificationsFloatingMarquee } from "@/components/home/CertificationsFloatingMarquee";
 
 export default function Home() {
+  const heroBgRef = useRef<HTMLDivElement>(null);
+  const secondSectionRef = useRef<HTMLElement>(null);
+
+  // Maison Evora Hero -> Section 2 sticky curtain + onScrollTarget transform:
+  // As Section 2 slides over the sticky Hero (from viewport bottom to viewport top),
+  // Hero background smoothly interpolates scale: 1 -> 1.2 and translateY: 0px -> -50px.
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
+    let rafId = 0;
+    const updateHeroScrollTransform = () => {
+      const bgEl = heroBgRef.current;
+      const targetEl = secondSectionRef.current;
+      if (!bgEl || !targetEl) return;
+
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const rect = targetEl.getBoundingClientRect();
+      // progress = 0 when Section 2's top is at bottom of viewport (rect.top === vh)
+      // progress = 1 when Section 2's top reaches top of viewport (rect.top <= 0)
+      const progress = Math.max(0, Math.min(1, (vh - rect.top) / vh));
+
+      const scale = 1 + 0.2 * progress;
+      const translateY = -50 * progress;
+      bgEl.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+    };
+
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateHeroScrollTransform);
+    };
+
+    updateHeroScrollTransform();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   return (
-    <div className="flex flex-col gap-16 pb-16 w-full">
+    <div className="flex flex-col w-full" data-no-scroll-entry="true">
       
-      {/* 1. Hero Section */}
-      <section className="relative w-full h-screen min-h-[600px] flex flex-col justify-end p-6 md:p-12 md:pb-16 overflow-hidden">
-        <div className="absolute inset-0 bg-[#1d1814]">
-          <div 
-            className="absolute inset-0 bg-cover bg-[position:68%_center] md:bg-center bg-no-repeat transition-transform duration-1000"
-            style={{ backgroundImage: "url('/images/hero-bg.png')" }}
+      {/* 1. Hero Section (Sticky Curtain Base, z-0, matching Maison Evora) */}
+      <section
+        data-no-scroll-entry="true"
+        className="sticky top-0 z-0 w-full h-screen min-h-[600px] flex flex-col justify-end p-6 md:p-12 md:pb-16 overflow-hidden"
+      >
+        <div className="absolute inset-0 bg-[#1d1814] overflow-hidden">
+          <div
+            ref={heroBgRef}
+            className="absolute inset-0 bg-cover bg-[position:68%_center] md:bg-center bg-no-repeat will-change-transform"
+            style={{
+              backgroundImage: "url('/images/hero-bg.png')",
+              transformOrigin: "center center",
+            }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#1d1814]/90 via-[#1d1814]/30 to-transparent md:bg-gradient-to-r md:from-[#1d1814]/85 md:via-[#1d1814]/25 md:to-transparent" />
         </div>
@@ -41,32 +92,42 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Content Curtain Container sliding cleanly over the sticky Hero (z-10, solid background) */}
+      <div className="relative z-10 bg-background flex flex-col gap-16 pb-16 w-full" data-no-scroll-entry="true">
+
       {/* 2. What Touches Your Skin Shapes Your Skin */}
-      <section className="px-6 max-w-[1400px] mx-auto w-full min-h-[110vh] flex items-center py-8">
-        <div className="grid md:grid-cols-2 gap-16 md:gap-24 items-stretch w-full">
-          <div className="text-left flex flex-col justify-center">
-            <h2 className="text-h2 font-editorial italic text-ink mb-8">
-              What touches your skin,<br/>shapes your skin.
-            </h2>
-            <p className="text-p1 text-muted-foreground mb-10 font-light">
-              Most of us never think twice about what our underwear is made of. But skin reacts to everything it touches, every single day.
-            </p>
-            <p className="text-p1 text-ink font-medium mb-8">
-              Here's what we test for, so you don't have to wonder.
-            </p>
-            <Button href="/educate/certifications" variant="secondary" fullWidthMobile={true}>
-              View Our Certifications
-            </Button>
-          </div>
-          <div className="w-full h-full flex flex-col">
-            <ComparisonSlider 
-              leftImage="/images/cotton-hand.png" 
-              rightImage="/images/synthetic-hand.jpg"
-              leftLabel="100% GOTS Cotton (Breathable)"
-              rightLabel="Synthetic (Traps Heat)"
-              zoom={1.13}
-              className="aspect-square md:aspect-auto md:h-full md:flex-1 min-h-[400px]"
-            />
+      <section
+        ref={secondSectionRef}
+        data-no-scroll-entry="true"
+        className="w-full bg-background"
+      >
+        <div className="px-6 max-w-[1400px] mx-auto w-full min-h-[100vh] flex items-center py-16 md:py-24">
+          <div className="grid md:grid-cols-2 gap-16 md:gap-24 items-stretch w-full">
+            <div className="text-left flex flex-col justify-center items-start scroll-reveal">
+              <h2 className="text-h2 font-editorial italic text-ink mb-8">
+                What touches your skin,<br/>shapes your skin.
+              </h2>
+              <p className="text-p1 text-muted-foreground mb-10 font-light">
+                Most of us never think twice about what our underwear is made of. But skin reacts to everything it touches, every single day.
+              </p>
+              <p className="text-p1 text-ink font-medium mb-8">
+                Here's what we test for, so you don't have to wonder.
+              </p>
+              <Button href="/educate/certifications" variant="primary">
+                View Our Certifications
+              </Button>
+            </div>
+            <div className="w-full h-full flex flex-col" data-no-scroll-entry="true">
+              <ComparisonSlider 
+                leftImage="/images/cotton-hand.png" 
+                rightImage="/images/synthetic-hand.jpg"
+                leftLabel="100% GOTS Cotton (Breathable)"
+                rightLabel="Synthetic (Traps Heat)"
+                zoom={1.13}
+                enableReveal={true}
+                className="aspect-square md:aspect-auto md:h-full md:flex-1 min-h-[400px]"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -404,6 +465,7 @@ export default function Home() {
         </div>
       </section>
 
+      </div>
     </div>
   );
 }
