@@ -6,6 +6,8 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { ComparisonSlider } from "@/components/ComparisonSlider";
 import { CertificationsFloatingMarquee } from "@/components/home/CertificationsFloatingMarquee";
+import { ProductCard } from "@/components/products/ProductCard";
+import { COLLECTION_PRODUCTS } from "@/data/collection-products";
 
 export default function Home() {
   const heroBgRef = useRef<HTMLDivElement>(null);
@@ -195,27 +197,9 @@ export default function Home() {
             View all
           </Button>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 md:gap-12">
-          {[
-            { name: "Organic Cotton Top", color: "Undyed", price: "$45", img: "https://images.unsplash.com/photo-1571513722275-4b41940f54b8?q=80&w=800&auto=format&fit=crop" },
-            { name: "Comfort Brief", color: "Madder Rose", price: "$32", img: "https://images.unsplash.com/photo-1571513722275-4b41940f54b8?q=80&w=800&auto=format&fit=crop" },
-            { name: "Lounge Set", color: "Marigold", price: "$85", img: "https://images.unsplash.com/photo-1571513722275-4b41940f54b8?q=80&w=800&auto=format&fit=crop" }
-          ].map((product, i) => (
-            <Link href={`/products/${product.name.toLowerCase().replace(/ /g, '-')}`} key={i} className="group cursor-pointer flex flex-col">
-              <div 
-                className="aspect-[4/5] bg-paper rounded-xl mb-6 flex items-center justify-center border border-border/40 overflow-hidden relative bg-cover bg-center shadow-sm group-hover:shadow-md transition-all duration-500"
-                style={{ backgroundImage: `url(${product.img})` }}
-              >
-                <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              </div>
-              <div className="flex justify-between items-start px-2">
-                <div>
-                  <h3 className="text-h3 font-medium text-ink group-hover:text-marigold transition-colors">{product.name}</h3>
-                  <p className="text-p2 text-muted-foreground">{product.color}</p>
-                </div>
-                <span className="font-medium text-ink">{product.price}</span>
-              </div>
-            </Link>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+          {COLLECTION_PRODUCTS.map((product) => (
+            <ProductCard key={product.slug} product={product} />
           ))}
         </div>
       </section>
