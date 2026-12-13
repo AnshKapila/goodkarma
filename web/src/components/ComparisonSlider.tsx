@@ -57,7 +57,7 @@ export function ComparisonSlider({
     const checkVisibility = () => {
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || document.documentElement.clientHeight;
-      if (rect.top < vh && rect.bottom > 0) {
+      if (rect.top < vh * 0.95 && rect.bottom > 0) {
         setIsRevealed(true);
       }
     };
@@ -70,18 +70,22 @@ export function ComparisonSlider({
         } else {
           const rect = entry.boundingClientRect;
           const vh = window.innerHeight || document.documentElement.clientHeight;
-          if (rect.top > vh + 80 || rect.bottom < -80) {
+          if (rect.top > vh + 120 || rect.bottom < -120) {
             setIsRevealed(false);
           }
         }
       },
       {
-        threshold: 0.05,
+        threshold: 0,
       }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    window.addEventListener("scroll", checkVisibility, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", checkVisibility);
+    };
   }, [enableReveal]);
 
   const handleMove = useCallback((clientX: number) => {
