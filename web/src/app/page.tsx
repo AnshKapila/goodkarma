@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
 import { ComparisonSlider } from "@/components/ComparisonSlider";
 import { CertificationsFloatingMarquee } from "@/components/home/CertificationsFloatingMarquee";
@@ -103,13 +103,13 @@ export default function Home() {
         data-no-scroll-entry="true"
         className="w-full bg-background"
       >
-        <div className="px-6 max-w-[1400px] mx-auto w-full min-h-[100vh] flex items-center py-16 md:py-24">
-          <div className="grid md:grid-cols-2 gap-16 md:gap-24 items-stretch w-full">
-            <div className="text-left flex flex-col justify-center items-start scroll-reveal">
-              <h2 className="text-h2 font-editorial italic text-ink mb-8">
+        <div className="px-6 max-w-[1400px] mx-auto w-full flex items-center py-8 md:py-12">
+          <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-stretch w-full">
+            <div className="text-left flex flex-col justify-center items-start scroll-reveal py-4">
+              <h2 className="text-h2 font-editorial italic text-ink mb-6">
                 What touches your skin,<br/>shapes your skin.
               </h2>
-              <p className="text-p1 text-muted-foreground mb-10 font-light">
+              <p className="text-p1 text-muted-foreground mb-6 font-light">
                 Most of us never think twice about what our underwear is made of. But skin reacts to everything it touches, every single day.
               </p>
               <p className="text-p1 text-ink font-medium mb-8">
@@ -119,7 +119,7 @@ export default function Home() {
                 View Our Certifications
               </Button>
             </div>
-            <div className="w-full h-full flex flex-col" data-no-scroll-entry="true">
+            <div className="w-full flex flex-col min-h-[420px] md:min-h-[500px]" data-no-scroll-entry="true">
               <ComparisonSlider 
                 leftImage="/images/cotton-hand.png" 
                 rightImage="/images/synthetic-hand.jpg"
@@ -127,7 +127,7 @@ export default function Home() {
                 rightLabel="Synthetic (Traps Heat)"
                 zoom={1.13}
                 enableReveal={true}
-                className="aspect-square md:aspect-auto md:h-full md:flex-1 min-h-[400px]"
+                className="aspect-square md:aspect-auto md:h-full md:flex-1 min-h-[420px] md:min-h-[500px]"
               />
             </div>
           </div>
@@ -144,35 +144,35 @@ export default function Home() {
           {[
             { 
               title: "Daily Comfort", 
-              desc: "Breathable cotton that stays cool and comfortable from morning to night.", 
+              desc: "Breathable cotton keeping you cool all day.", 
               img: "/images/daily-comfort.jpg",
               position: "bg-top"
             },
             { 
               title: "New Mothers", 
-              desc: "Soft, breathable cotton for sensitive skin in the months after birth.", 
+              desc: "Gentle, breathable cotton for sensitive postpartum skin.", 
               img: "/images/new-mothers.png",
               scale: "scale-110 group-hover:scale-[1.18]"
             },
             { 
               title: "Fertility & Wellness", 
-              desc: "Breathable cotton for him and for her, as you start or grow your family.", 
+              desc: "Breathable organic cotton supporting reproductive comfort.", 
               img: "/images/fertility-wellness.jpg",
               position: "bg-top"
             },
             { 
               title: "Little Ones", 
-              desc: "Soft natural cotton for babies and growing kids with sensitive skin.", 
+              desc: "Pure, soft cotton for delicate young skin.", 
               img: "/images/little-ones.jpg",
               position: "bg-center"
             }
           ].map((concern) => (
             <Link href="/products" key={concern.title} className="group relative rounded-xl aspect-[3/4] flex flex-col justify-end items-start border border-border/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg cursor-pointer text-left overflow-hidden">
               <div className={`absolute inset-0 bg-cover ${concern.position || "bg-center"} transition-transform duration-700 ${concern.scale || "group-hover:scale-105"}`} style={{ backgroundImage: `url(${concern.img})` }} />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/40 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/15 opacity-95 group-hover:opacity-100 transition-opacity" />
               <div className="relative z-10 p-6 md:p-8 w-full flex flex-col justify-end items-start">
                 <span className="font-medium text-xl text-white mb-2 block">{concern.title}</span>
-                <span className="text-sm text-white/90 leading-relaxed font-light block mb-4">{concern.desc}</span>
+                <span className="text-sm text-white/95 leading-relaxed font-light block mb-4">{concern.desc}</span>
                 <div className="inline-flex flex-col items-start gap-1 text-white/90 group-hover:text-amber-200 transition-colors">
                   <span className="text-xs uppercase tracking-widest font-semibold">Explore {concern.title}</span>
                   <span className="h-[1.5px] w-6 bg-marigold transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-full" />
@@ -226,21 +226,75 @@ export default function Home() {
 
       {/* 7. Our Process (Natural Dyeing) */}
       <section className="px-6 py-6 max-w-[1400px] mx-auto w-full">
-        <div className="bg-ink rounded-xl overflow-hidden text-white flex flex-col md:flex-row items-stretch shadow-xl">
-          <div className="p-8 md:p-14 lg:p-20 flex-1 flex flex-col justify-center">
-            <span className="text-marigold font-inter font-bold text-xs uppercase tracking-widest mb-6 block">Our Process</span>
-            <h2 className="text-h2 font-editorial italic mb-8 drop-shadow-sm">
-              Colours drawn <br /> directly from nature.
-            </h2>
-            <p className="text-p1 text-white/80 mb-10 max-w-[450px] font-light">
-              Marigold, Madder root, and Pomegranate. We use real ingredients to create our palette, ensuring no harmful chemicals ever touch your skin.
-            </p>
-            <Button href="/educate/natural-dyeing" variant="primary" fullWidthMobile={true}>
+        <div className="flex flex-col md:flex-row items-center gap-12 lg:gap-16">
+          {/* Left: tall image with floating botanical note chips */}
+          <div className="group relative w-full md:flex-1 h-[480px] md:h-[640px] rounded-[24px] md:rounded-[28px] overflow-hidden p-4 md:p-6 flex flex-col justify-end">
+            <img
+              src="/images/natural-dye-stack.jpg"
+              alt="Stack of organic cotton naturally dyed with marigold, madder root and pomegranate"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />
+            <div className="relative z-10 flex flex-col gap-2.5 w-full sm:w-[320px]">
+              {[
+                { color: "#E5A93C", name: "Marigold", note: "Lutein-rich petals rescued from temple offerings." },
+                { color: "#9E4736", name: "Madder Root", note: "Natural alizarin for blush rose and terracotta." },
+                { color: "#BFA36F", name: "Pomegranate", note: "Upcycled rinds, rich in natural tannins." },
+              ].map((chip) => (
+                <div
+                  key={chip.name}
+                  className="flex items-center gap-3 p-3 pr-4 rounded-[18px] bg-white/92 backdrop-blur-[14px] shadow-[0_12px_32px_rgba(0,0,0,0.12)]"
+                >
+                  <div className="w-11 h-11 rounded-[14px] bg-ink flex items-center justify-center shrink-0">
+                    <span className="w-4 h-4 rounded-full" style={{ backgroundColor: chip.color }} />
+                  </div>
+                  <div className="flex flex-col min-w-0">
+                    <span className="text-[14px] font-medium text-ink leading-tight">{chip.name}</span>
+                    <span className="text-[12px] text-muted-foreground font-light leading-snug line-clamp-2">{chip.note}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: heading, description, numbered process list, CTA */}
+          <div className="w-full md:flex-1 flex flex-col items-start gap-8">
+            <div>
+              <span className="text-marigold font-inter font-bold text-xs uppercase tracking-widest mb-3 block">Our Process</span>
+              <h2 className="text-h2 font-editorial italic text-ink mb-4">
+                Colours drawn directly from nature.
+              </h2>
+              <p className="text-p1 text-muted-foreground font-light max-w-[480px]">
+                Marigold, Madder root, and Pomegranate. We use real ingredients to create our palette, ensuring no harmful chemicals ever touch your skin.
+              </p>
+            </div>
+
+            <div className="w-full flex flex-col">
+              {[
+                { n: "01", title: "Water Extraction", line: "Botanicals gently simmered at 60°C – 80°C, no petroleum solvents." },
+                { n: "02", title: "Mineral Binding", line: "Food-grade alum & iron mordants instead of synthetic resin binders." },
+                { n: "03", title: "Circular Effluent", line: "Biologically filtered water returned clean for re-use." },
+              ].map((step) => (
+                <div
+                  key={step.n}
+                  className="group/step flex items-center gap-4 px-4 py-4 -mx-4 rounded-[16px] border-b border-border/70 last:border-b-0 hover:bg-ink hover:border-transparent transition-colors duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-default"
+                >
+                  <span className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-[13px] font-medium text-muted-foreground shrink-0 group-hover/step:border-white/25 group-hover/step:text-white transition-colors duration-300">
+                    {step.n}
+                  </span>
+                  <div className="flex-1 min-w-0">
+                    <span className="block text-[16px] font-medium text-ink group-hover/step:text-white transition-colors duration-300">{step.title}</span>
+                    <span className="block text-[13px] text-muted-foreground font-light group-hover/step:text-white/75 transition-colors duration-300">{step.line}</span>
+                  </div>
+                  <Check className="w-4 h-4 text-marigold shrink-0" strokeWidth={1.75} />
+                </div>
+              ))}
+            </div>
+
+            <Button href="/educate/natural-dyeing" variant="primary">
               Explore the Dye Library
             </Button>
-          </div>
-          <div className="w-full md:w-1/2 min-h-[420px] md:min-h-full aspect-square md:aspect-auto relative overflow-hidden bg-cover bg-center" style={{ backgroundImage: "url('/images/natural-dye-stack.jpg')" }}>
-            <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-ink via-ink/20 to-transparent opacity-80 md:opacity-50" />
           </div>
         </div>
       </section>
@@ -289,12 +343,12 @@ export default function Home() {
           </div>
 
           {/* Card 02: Chemicals & Hormone Health */}
-          <div className="group relative rounded-[20px] overflow-hidden border border-border/60 lg:col-span-1 lg:row-span-1 min-h-[340px] p-7 sm:p-8 flex flex-col justify-between shadow-xs bg-[#FAF7F6] select-none">
+          <div className="group relative rounded-[20px] overflow-hidden border border-border/60 lg:col-span-1 lg:row-span-1 min-h-[340px] p-7 sm:p-8 flex flex-col justify-between shadow-xs bg-[#FAF7F6] hover:bg-ink hover:border-ink transition-colors duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] select-none">
             <div className="relative z-10">
-              <h3 className="text-xl sm:text-[22px] font-editorial italic text-ink leading-snug mb-3">
+              <h3 className="text-xl sm:text-[22px] font-editorial italic text-ink group-hover:text-white transition-colors duration-300 leading-snug mb-3">
                 Chemicals & Hormone Health
               </h3>
-              <p className="text-xs sm:text-[13px] text-muted-foreground font-light leading-relaxed">
+              <p className="text-xs sm:text-[13px] text-muted-foreground group-hover:text-white/75 transition-colors duration-300 font-light leading-relaxed">
                 Endocrine-disrupting chemicals interfere with hormone signalling pathways, receptor binding, and long-term metabolic health.
               </p>
             </div>
@@ -335,12 +389,12 @@ export default function Home() {
           </div>
 
           {/* Card 05: Environmental Releases & Pollution */}
-          <div className="group relative rounded-[20px] overflow-hidden border border-border/60 lg:col-span-1 lg:row-span-1 min-h-[340px] p-7 sm:p-8 flex flex-col justify-between shadow-xs bg-[#FAF7F6] select-none">
+          <div className="group relative rounded-[20px] overflow-hidden border border-border/60 lg:col-span-1 lg:row-span-1 min-h-[340px] p-7 sm:p-8 flex flex-col justify-between shadow-xs bg-[#FAF7F6] hover:bg-ink hover:border-ink transition-colors duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] select-none">
             <div className="relative z-10">
-              <h3 className="text-xl sm:text-[22px] font-editorial italic text-ink leading-snug mb-3">
+              <h3 className="text-xl sm:text-[22px] font-editorial italic text-ink group-hover:text-white transition-colors duration-300 leading-snug mb-3">
                 What We Release Into the Environment
               </h3>
-              <p className="text-xs sm:text-[13px] text-muted-foreground font-light leading-relaxed">
+              <p className="text-xs sm:text-[13px] text-muted-foreground group-hover:text-white/75 transition-colors duration-300 font-light leading-relaxed">
                 Textile wastewater effluent, chemical persistence, and industrial disposal determine post-consumer environmental toxicity.
               </p>
             </div>

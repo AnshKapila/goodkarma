@@ -41,9 +41,8 @@ export function ComparisonSlider({
   const activeRightLabel = rightLabel || afterLabel || "Synthetic (Traps Heat)";
 
   // Maison Evora About-section image entry reveal:
-  // Trigger when layer center enters viewport (threshold ~0.5),
-  // clip-path inset(0% 0% 100% 0%) -> inset(0% 0% 0% 0%) and inner scale 1.2x -> 1x
-  // over 0.6s cubic-bezier(0.44, 0, 0.26, 1)
+  // Trigger when element enters viewport (threshold 0.05) + immediate mount check
+  // so it never stays clipped on short viewports or fast scrolls.
   useEffect(() => {
     if (!enableReveal || !containerRef.current) return;
 
@@ -54,6 +53,16 @@ export function ComparisonSlider({
     }
 
     const el = containerRef.current;
+
+    const checkVisibility = () => {
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      if (rect.top < vh && rect.bottom > 0) {
+        setIsRevealed(true);
+      }
+    };
+    checkVisibility();
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -61,13 +70,13 @@ export function ComparisonSlider({
         } else {
           const rect = entry.boundingClientRect;
           const vh = window.innerHeight || document.documentElement.clientHeight;
-          if (rect.top > vh + 40 || rect.bottom < -40) {
+          if (rect.top > vh + 80 || rect.bottom < -80) {
             setIsRevealed(false);
           }
         }
       },
       {
-        threshold: 0.35,
+        threshold: 0.05,
       }
     );
 

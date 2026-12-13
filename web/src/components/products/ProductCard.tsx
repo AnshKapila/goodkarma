@@ -59,15 +59,9 @@ export function ProductCard({ product }: ProductCardProps) {
           <h3 className="text-[15px] font-medium text-ink leading-snug line-clamp-1 group-hover:text-marigold transition-colors duration-200">
             {product.name}
           </h3>
-          {/* Meta Row: Dye Color + 3px Dot + Category */}
-          <div className="flex items-center gap-1.5 text-[13px] text-[#6B6A66] leading-[1.4] truncate max-w-full">
-            <span
-              className="w-2.5 h-2.5 rounded-full border border-black/10 shrink-0"
-              style={{ backgroundColor: product.colorHex }}
-            />
+          {/* Meta Row: Dye Color only */}
+          <div className="flex items-center text-[13px] text-[#6B6A66] leading-[1.4] truncate max-w-full">
             <span className="truncate">{product.color}</span>
-            <span className="w-[3px] h-[3px] rounded-full bg-[#D6D4CE] shrink-0" />
-            <span className="truncate">{product.category}</span>
           </div>
         </div>
 
