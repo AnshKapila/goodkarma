@@ -404,10 +404,14 @@ export function HomeView({ collection }: { collection: ReactNode }) {
 
       {/* 9. Doctor Trust (In dialogue with clinicians) */}
       <section className="px-6 max-w-[1400px] mx-auto w-full">
-        <div className="bg-[#485646] rounded-xl overflow-hidden text-white flex flex-col md:flex-row items-stretch justify-between shadow-xl relative min-h-[460px]">
-          
-          {/* Left: Content */}
-          <div className="p-8 md:p-14 lg:p-20 flex-1 z-10 flex flex-col justify-center max-w-[650px]">
+        <div
+          className="rounded-xl overflow-hidden text-white flex items-center shadow-xl relative min-h-[460px] bg-cover bg-center"
+          style={{ backgroundImage: "url('/images/doctor-dialogue-bg.jpg')" }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/25 to-transparent pointer-events-none" />
+
+          {/* Left: Eyebrow, Heading, Subheading, Button */}
+          <div className="p-8 md:p-14 lg:p-20 relative z-10 flex flex-col justify-center max-w-[620px]">
             <span className="text-white/80 font-inter font-bold text-xs uppercase tracking-widest mb-4 block">
               Clinical Partnership
             </span>
@@ -421,22 +425,6 @@ export function HomeView({ collection }: { collection: ReactNode }) {
               <Button href="/educate/for-doctors" variant="primary" fullWidthMobile={true}>
                 Explore Clinical Resources
               </Button>
-            </div>
-          </div>
-
-          {/* Right: Creative Visual & Script Element */}
-          <div className="w-full md:w-1/2 relative flex items-end justify-center md:justify-end self-stretch min-h-[380px] md:min-h-full overflow-hidden">
-            <div className="absolute top-6 right-6 md:top-8 md:right-10 z-20 pointer-events-none">
-              <span className="font-editorial italic text-xl md:text-2xl text-white/90 drop-shadow-sm block">
-                Pure science, gentle on skin ♡
-              </span>
-            </div>
-
-            <div 
-              className="w-full h-full min-h-[380px] md:min-h-[480px] bg-cover bg-[center_top] relative"
-              style={{ backgroundImage: "url('/images/doctor-trust.jpg')" }}
-            >
-              <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#485646] via-[#485646]/20 to-transparent opacity-90 md:opacity-60" />
             </div>
           </div>
 
