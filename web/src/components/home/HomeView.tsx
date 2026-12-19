@@ -242,14 +242,15 @@ export function HomeView({ collection }: { collection: ReactNode }) {
               ].map((chip) => (
                 <div
                   key={chip.name}
-                  className="flex items-center gap-3 p-3 pr-4 rounded-[18px] bg-white/92 backdrop-blur-[14px] shadow-[0_12px_32px_rgba(0,0,0,0.12)]"
+                  className="flex items-center gap-3.5 px-4 py-3 rounded-[18px] bg-white/45 backdrop-blur-md border border-white/40 shadow-[0_12px_32px_rgba(0,0,0,0.12)]"
                 >
-                  <div className="w-11 h-11 rounded-[14px] bg-ink flex items-center justify-center shrink-0">
-                    <span className="w-4 h-4 rounded-full" style={{ backgroundColor: chip.color }} />
-                  </div>
+                  <span
+                    className="w-5 h-5 rounded-full shrink-0"
+                    style={{ backgroundColor: chip.color }}
+                  />
                   <div className="flex flex-col min-w-0">
                     <span className="text-[14px] font-medium text-ink leading-tight">{chip.name}</span>
-                    <span className="text-[12px] text-muted-foreground font-light leading-snug line-clamp-2">{chip.note}</span>
+                    <span className="text-[12px] text-ink/80 font-light leading-snug line-clamp-2">{chip.note}</span>
                   </div>
                 </div>
               ))}
@@ -314,7 +315,7 @@ export function HomeView({ collection }: { collection: ReactNode }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-[auto] lg:auto-rows-[340px]">
           
           {/* Card 01: What's in Your Daily Routine? (Featured 2x2 Largest Card) */}
-          <div className="group relative rounded-[20px] overflow-hidden border border-border/60 md:col-span-2 lg:col-span-2 lg:row-span-2 min-h-[440px] lg:min-h-[704px] p-8 md:p-10 lg:p-12 flex flex-col justify-between shadow-xs bg-ink select-none">
+          <div className="group relative rounded-[20px] overflow-hidden border border-border/60 md:col-span-2 lg:col-span-2 lg:row-span-2 min-h-[440px] lg:min-h-[704px] p-8 md:p-10 lg:p-12 flex flex-col justify-between items-start text-left shadow-xs bg-ink select-none">
             {/* Full-bleed authentic dermatological cleansing image */}
             <div className="absolute inset-0 z-0 overflow-hidden">
               <img
@@ -327,14 +328,14 @@ export function HomeView({ collection }: { collection: ReactNode }) {
               <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/65 to-ink/25" />
             </div>
 
-            <div className="relative z-10">
-              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-editorial italic text-white leading-snug max-w-[500px]">
-                What's in Your Daily Routine?
+            <div className="relative z-10 w-full text-left">
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-editorial italic text-white leading-snug max-w-[500px] text-left">
+                What&apos;s in Your Daily Routine?
               </h3>
             </div>
 
-            <div className="relative z-10 pt-6">
-              <p className="text-sm sm:text-base text-white/90 font-light leading-relaxed max-w-[540px]">
+            <div className="relative z-10 pt-6 w-full text-left">
+              <p className="text-sm sm:text-base text-white/90 font-light leading-relaxed max-w-[540px] text-left">
                 Daily personal-care products drive chemical exposure. Assess how ingredient toxicology, dose, and cumulative frequency determine biological risk.
               </p>
             </div>
