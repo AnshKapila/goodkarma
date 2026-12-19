@@ -153,8 +153,8 @@ export function HomeView({ collection }: { collection: ReactNode }) {
             { 
               title: "New Mothers", 
               desc: "Gentle, breathable cotton for sensitive postpartum skin.", 
-              img: "/images/new-mothers.png",
-              scale: "scale-110 group-hover:scale-[1.18]"
+              img: "/images/new-mothers.jpg",
+              position: "bg-top"
             },
             { 
               title: "Fertility & Wellness", 
@@ -170,7 +170,7 @@ export function HomeView({ collection }: { collection: ReactNode }) {
             }
           ].map((concern) => (
             <Link href="/products" key={concern.title} className="group relative rounded-xl aspect-[3/4] flex flex-col justify-end items-start border border-border/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg cursor-pointer text-left overflow-hidden">
-              <div className={`absolute inset-0 bg-cover ${concern.position || "bg-center"} transition-transform duration-700 ${concern.scale || "group-hover:scale-105"}`} style={{ backgroundImage: `url(${concern.img})` }} />
+              <div className={`absolute inset-0 bg-cover ${concern.position || "bg-center"} transition-transform duration-700 group-hover:scale-105`} style={{ backgroundImage: `url(${concern.img})` }} />
               <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/15 opacity-95 group-hover:opacity-100 transition-opacity" />
               <div className="relative z-10 p-6 md:p-8 w-full flex flex-col justify-end items-start">
                 <span className="font-medium text-xl text-white mb-2 block">{concern.title}</span>
