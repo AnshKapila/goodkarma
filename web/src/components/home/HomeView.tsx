@@ -203,17 +203,19 @@ export function HomeView({ collection }: { collection: ReactNode }) {
       </section>
 
       {/* 6. Skin Science Teaser */}
-      <section className="w-full bg-mauve text-white">
-        <div className="w-full flex flex-col md:flex-row items-center">
-          <div className="w-full md:w-1/2 aspect-square md:aspect-auto md:h-[700px] bg-[url('https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=800&auto=format&fit=crop')] bg-cover bg-center relative order-2 md:order-1">
-          </div>
-          <div className="w-full md:w-1/2 p-12 md:p-20 lg:p-24 flex-1 order-1 md:order-2 flex flex-col justify-center max-w-[700px] mx-auto">
-            <span className="text-white/80 font-inter font-bold text-xs uppercase tracking-widest mb-6 block">Skin Science</span>
-            <h2 className="text-h2 font-editorial italic text-white mb-8">
+      <section
+        className="w-full text-white relative overflow-hidden bg-cover bg-center min-h-[540px] md:min-h-[680px] flex items-center"
+        style={{ backgroundImage: "url('/images/skin-science-breathing-bg.jpg')" }}
+      >
+        <div className="absolute inset-0 bg-black/55 md:bg-transparent md:bg-gradient-to-r md:from-black/80 md:via-black/50 md:to-transparent pointer-events-none" />
+        <div className="relative z-10 max-w-[1400px] mx-auto w-full px-6 py-16 md:py-24">
+          <div className="max-w-[540px] flex flex-col items-start text-left">
+            <span className="text-white/90 font-inter font-bold text-xs uppercase tracking-widest mb-6 block">Skin Science</span>
+            <h2 className="text-h2 font-editorial italic text-white mb-8 drop-shadow-sm">
               The science of breathing.
             </h2>
-            <p className="text-p1 text-white/90 mb-10 font-light max-w-[450px]">
-              We design for the body's largest organ. Discover exactly how synthetic fabrics interact with your skin compared to pure, unblended organic cotton.
+            <p className="text-p1 text-white/95 mb-10 font-light max-w-[460px]">
+              We design for the body&apos;s largest organ. Discover exactly how synthetic fabrics interact with your skin compared to pure, unblended organic cotton.
             </p>
             <Button href="/educate/skin-science" variant="primary" fullWidthMobile={true}>
               Read the Research
