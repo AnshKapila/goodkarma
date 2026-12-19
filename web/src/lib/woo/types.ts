@@ -35,6 +35,8 @@ export type ProductSummary = {
   onSale: boolean;
   inStock: boolean;
   image: ProductImage | null;
+  /** Second product photo, cross-faded in when a product card is hovered. */
+  hoverImage: ProductImage | null;
   /** First colour option, shown under the name on product cards. */
   colorLabel: string | null;
   categories: { id: number; slug: string; name: string }[];

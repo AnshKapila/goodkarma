@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Check } from "lucide-react";
-import { ProductGallery } from "@/components/products/ProductGallery";
-import { ProductPurchase } from "@/components/products/ProductPurchase";
+import { ArrowLeft, Check, FlaskConical } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ProductDetailView } from "@/components/products/ProductDetailView";
 import { SHOW_OEKO_TEX } from "@/config/features";
 import { getProductBySlug } from "@/lib/woo/catalog";
 
@@ -30,6 +30,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+function Feature({ dot, title, children }: { dot: string; title: string; children: string }) {
+  return (
+    <div className="flex items-start gap-4">
+      <div className="w-6 h-6 rounded-full bg-paper flex items-center justify-center shrink-0 mt-0.5">
+        <Check className={`w-3 h-3 ${dot}`} />
+      </div>
+      <p className="text-sm text-muted-foreground">
+        <span className="text-ink font-medium">{title}</span> {children}
+      </p>
+    </div>
+  );
+}
+
 export default async function ProductDisplayPage({ params }: Props) {
   const product = await getProductBySlug((await params).slug);
   if (!product) notFound();
@@ -37,67 +50,70 @@ export default async function ProductDisplayPage({ params }: Props) {
   const lead = product.shortDescription || (!product.description ? `<p>${DEFAULT_COPY}</p>` : "");
 
   return (
-    <div className="flex flex-col w-full pb-32">
-      <section className="px-6 pt-12 md:pt-16 max-w-[1400px] mx-auto w-full">
-        {/* Breadcrumbs */}
-        <div className="mb-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
-          <Link href="/products" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-ink transition-colors">
-            <ArrowLeft className="w-4 h-4" /> Back to Collection
+    <div className="flex flex-col w-full pb-28">
+      <section className="px-6 pt-8 md:pt-14 max-w-[1400px] mx-auto w-full">
+        <div className="mb-6 md:mb-10">
+          <Link
+            href="/products"
+            aria-label="Back to Collection"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-paper border border-border/60 text-ink hover:bg-ink hover:text-white transition-colors md:w-auto md:h-auto md:bg-transparent md:border-0 md:gap-2 md:text-sm md:text-muted-foreground md:hover:bg-transparent md:hover:text-ink"
+          >
+            <ArrowLeft className="w-5 h-5 md:w-4 md:h-4" />
+            <span className="hidden md:inline">Back to Collection</span>
           </Link>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-20">
-          {/* Left: Gallery */}
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
-            <ProductGallery images={product.images} name={product.name} />
+        <ProductDetailView product={product}>
+          {lead && (
+            <div
+              className={`text-p1 text-muted-foreground font-light mt-10 leading-relaxed ${richText}`}
+              dangerouslySetInnerHTML={{ __html: lead }}
+            />
+          )}
+
+          {/* Certifications & features */}
+          <div className="mt-10 flex flex-col gap-4 border-t border-border/40 pt-8">
+            <Feature dot="text-marigold" title="100% GOTS Cotton.">Grown without pesticides, safer for soil and skin.</Feature>
+            <Feature dot="text-mauve" title="Naturally Dyed.">Colors extracted from plants and minerals, 100% cruelty-free.</Feature>
+            <Feature dot="text-sage" title="Dermatologically Gentle.">
+              Unblended breathable cellulose free from synthetic elastane next to skin.
+            </Feature>
+            {SHOW_OEKO_TEX && (
+              <Feature dot="text-sage" title="OEKO-TEX Standard 100.">Rigorously tested to be free of harmful substances.</Feature>
+            )}
           </div>
 
-          {/* Right: Details */}
-          <div className="flex flex-col pt-4 md:pt-10 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200">
-            <h1 className="text-h2 font-editorial italic text-ink mb-4">{product.name}</h1>
-
-            <ProductPurchase product={product} />
-
-            {lead && (
+          {product.description && (
+            <div className="mt-10 border-t border-border/40 pt-8">
+              <h2 className="text-sm font-bold text-ink uppercase tracking-widest mb-4">Details</h2>
               <div
-                className={`text-p1 text-muted-foreground font-light mt-10 leading-relaxed ${richText}`}
-                dangerouslySetInnerHTML={{ __html: lead }}
+                className={`text-p2 text-muted-foreground leading-relaxed ${richText}`}
+                dangerouslySetInnerHTML={{ __html: product.description }}
               />
-            )}
-
-            {/* Certifications & Features */}
-            <div className="mt-12 flex flex-col gap-5 border-t border-border/40 pt-10">
-              <div className="flex items-start gap-4">
-                <div className="w-6 h-6 rounded-full bg-paper flex items-center justify-center shrink-0 mt-0.5">
-                  <Check className="w-3 h-3 text-marigold" />
-                </div>
-                <p className="text-sm text-muted-foreground"><span className="text-ink font-medium">100% GOTS Cotton.</span> Grown without pesticides, safer for soil and skin.</p>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="w-6 h-6 rounded-full bg-paper flex items-center justify-center shrink-0 mt-0.5">
-                  <Check className="w-3 h-3 text-mauve" />
-                </div>
-                <p className="text-sm text-muted-foreground"><span className="text-ink font-medium">Naturally Dyed.</span> Colors extracted from plants and minerals, 100% cruelty-free.</p>
-              </div>
-              {SHOW_OEKO_TEX && (
-                <div className="flex items-start gap-4">
-                  <div className="w-6 h-6 rounded-full bg-paper flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="w-3 h-3 text-sage" />
-                  </div>
-                  <p className="text-sm text-muted-foreground"><span className="text-ink font-medium">OEKO-TEX Standard 100.</span> Rigorously tested to be free of harmful substances.</p>
-                </div>
-              )}
             </div>
+          )}
+        </ProductDetailView>
 
-            {product.description && (
-              <div className="mt-12 border-t border-border/40 pt-10">
-                <h2 className="text-sm font-bold text-ink uppercase tracking-widest mb-4">Details</h2>
-                <div
-                  className={`text-p2 text-muted-foreground leading-relaxed ${richText}`}
-                  dangerouslySetInnerHTML={{ __html: product.description }}
-                />
-              </div>
-            )}
+        {/* Textile science banner */}
+        <div className="mt-20 rounded-[24px] bg-[#FAF7F6] border border-border/60 p-8 md:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="max-w-[780px]">
+            <div className="inline-flex items-center gap-2 text-xs font-inter font-bold uppercase tracking-widest text-marigold mb-3">
+              <FlaskConical className="w-4 h-4" />
+              <span>Textile &amp; Cutaneous Science</span>
+            </div>
+            <h2 className="text-h3 font-editorial italic text-ink mb-3">
+              Why unblended organic cellulose protects your skin barrier.
+            </h2>
+            <p className="text-p2 text-muted-foreground font-light leading-relaxed">
+              Synthetic innerwear traps localized heat and humidity against the stratum corneum, accelerating epidermal
+              maceration and friction sensitivity. This garment uses 100% unblended GOTS organic cotton with zero elastane
+              and zero petrochemical azo fixatives—allowing continuous convective airflow and pH-balanced comfort.
+            </p>
+          </div>
+          <div className="shrink-0">
+            <Button href="/educate/skin-science" variant="secondary">
+              Read Skin Science
+            </Button>
           </div>
         </div>
       </section>

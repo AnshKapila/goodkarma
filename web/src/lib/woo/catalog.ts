@@ -88,6 +88,7 @@ function toSummary(p: WcProduct): ProductSummary {
     onSale: p.on_sale,
     inStock: p.stock_status !== "outofstock",
     image: toImage(p.images[0], p.name),
+    hoverImage: toImage(p.images[1], p.name),
     colorLabel: color?.options[0] ?? null,
     categories: p.categories,
   };

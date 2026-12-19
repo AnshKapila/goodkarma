@@ -65,7 +65,7 @@ export default async function ProductsPage({
             New pieces are on their way. Check back soon.
           </p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16 animate-in fade-in duration-1000 delay-300 fill-mode-both">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 animate-in fade-in duration-1000 delay-300 fill-mode-both">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
