@@ -204,7 +204,7 @@ export function HomeView({ collection }: { collection: ReactNode }) {
 
       {/* 6. Skin Science Teaser */}
       <section
-        className="w-full text-white relative overflow-hidden bg-cover bg-center min-h-[540px] md:min-h-[680px] flex items-center"
+        className="w-full text-white relative overflow-hidden bg-cover bg-center min-h-[460px] md:min-h-0 md:aspect-[16/9] flex items-center"
         style={{ backgroundImage: "url('/images/skin-science-breathing-bg.jpg')" }}
       >
         <div className="absolute inset-0 bg-black/55 md:bg-transparent md:bg-gradient-to-r md:from-black/80 md:via-black/50 md:to-transparent pointer-events-none" />
