@@ -42,7 +42,7 @@ export default function EducateHubPage() {
         {/* Background Image & Atmospheric Layers */}
         <div className="absolute inset-0 bg-ink">
           <div 
-            className="absolute inset-0 bg-cover bg-center opacity-65 mix-blend-overlay scale-105 transition-transform duration-1000"
+            className="absolute inset-0 bg-cover bg-center scale-105 transition-transform duration-1000"
             style={{ backgroundImage: "url('/images/impact-cotton-background.png')" }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
