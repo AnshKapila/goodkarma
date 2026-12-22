@@ -318,11 +318,11 @@ export function HomeView({ collection }: { collection: ReactNode }) {
           
           {/* Card 01: What's in Your Daily Routine? (Featured 2x2 Largest Card) */}
           <div className="group relative rounded-[20px] overflow-hidden border border-border/60 md:col-span-2 lg:col-span-2 lg:row-span-2 min-h-[440px] lg:min-h-[704px] p-8 md:p-10 lg:p-12 flex flex-col justify-between items-start text-left shadow-xs bg-ink select-none">
-            {/* Full-bleed authentic dermatological cleansing image */}
+            {/* Full-bleed daily skincare image */}
             <div className="absolute inset-0 z-0 overflow-hidden">
               <img
-                src="/images/daily-routine-cleanse.jpg"
-                alt="Woman gently washing her face with gentle natural lather, revealing clean healthy skin"
+                src="/images/daily-routine-mirror.jpg"
+                alt="Woman applying skincare while looking in a mirror"
                 className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transform-none"
                 loading="lazy"
               />
@@ -344,12 +344,22 @@ export function HomeView({ collection }: { collection: ReactNode }) {
           </div>
 
           {/* Card 02: Chemicals & Hormone Health */}
-          <div className="group relative rounded-[20px] overflow-hidden border border-border/60 lg:col-span-1 lg:row-span-1 min-h-[340px] p-7 sm:p-8 flex flex-col justify-between shadow-xs bg-[#FAF7F6] hover:bg-ink hover:border-ink transition-colors duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] select-none">
+          <div className="group relative rounded-[20px] overflow-hidden border border-border/60 lg:col-span-1 lg:row-span-1 min-h-[340px] p-7 sm:p-8 flex flex-col justify-between shadow-xs bg-[#FAF7F6] hover:border-marigold/50 transition-colors duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] select-none">
+            <div className="absolute inset-0 z-0 overflow-hidden">
+              <img
+                src="/images/hormone-health-molecules.jpg"
+                alt=""
+                aria-hidden="true"
+                className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transform-none"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#FAF7F6]/92 via-[#FAF7F6]/78 to-[#FAF7F6]/55" />
+            </div>
             <div className="relative z-10">
-              <h3 className="text-xl sm:text-[22px] font-editorial italic text-ink group-hover:text-white transition-colors duration-300 leading-snug mb-3">
+              <h3 className="text-xl sm:text-[22px] font-editorial italic text-ink leading-snug mb-3">
                 Chemicals & Hormone Health
               </h3>
-              <p className="text-xs sm:text-[13px] text-muted-foreground group-hover:text-white/75 transition-colors duration-300 font-light leading-relaxed">
+              <p className="text-xs sm:text-[13px] text-muted-foreground font-light leading-relaxed">
                 Endocrine-disrupting chemicals interfere with hormone signalling pathways, receptor binding, and long-term metabolic health.
               </p>
             </div>
@@ -359,8 +369,8 @@ export function HomeView({ collection }: { collection: ReactNode }) {
           <div className="group relative rounded-[20px] overflow-hidden border border-border/60 lg:col-span-1 lg:row-span-1 min-h-[340px] p-7 sm:p-8 flex flex-col justify-between shadow-xs bg-ink select-none">
             <div className="absolute inset-0 z-0 overflow-hidden">
               <img
-                src="/images/air-pollution-health.jpg"
-                alt="Documentary photograph of an Indian city with atmospheric haze"
+                src="/images/air-pollution-mask.jpg"
+                alt="Woman wearing a protective mask beside traffic in a polluted city"
                 className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transform-none"
                 loading="lazy"
               />
@@ -379,6 +389,16 @@ export function HomeView({ collection }: { collection: ReactNode }) {
 
           {/* Card 04: The Science of Everyday Exposure */}
           <div className="group relative rounded-[20px] overflow-hidden border border-[#485646]/80 lg:col-span-1 lg:row-span-1 min-h-[340px] p-7 sm:p-8 flex flex-col justify-between shadow-xs bg-[#485646] text-white select-none">
+            <div className="absolute inset-0 z-0 overflow-hidden">
+              <img
+                src="/images/everyday-exposure-skin.jpg"
+                alt=""
+                aria-hidden="true"
+                className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transform-none"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#263228]/90 via-[#263228]/70 to-[#263228]/40" />
+            </div>
             <div className="relative z-10">
               <h3 className="text-xl sm:text-[22px] font-editorial italic text-white leading-snug mb-3">
                 The Science of Everyday Exposure
@@ -390,12 +410,22 @@ export function HomeView({ collection }: { collection: ReactNode }) {
           </div>
 
           {/* Card 05: Environmental Releases & Pollution */}
-          <div className="group relative rounded-[20px] overflow-hidden border border-border/60 lg:col-span-1 lg:row-span-1 min-h-[340px] p-7 sm:p-8 flex flex-col justify-between shadow-xs bg-[#FAF7F6] hover:bg-ink hover:border-ink transition-colors duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] select-none">
+          <div className="group relative rounded-[20px] overflow-hidden border border-border/60 lg:col-span-1 lg:row-span-1 min-h-[340px] p-7 sm:p-8 flex flex-col justify-between shadow-xs bg-ink hover:border-marigold/50 transition-colors duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] select-none">
+            <div className="absolute inset-0 z-0 overflow-hidden">
+              <img
+                src="/images/environmental-releases-dye.jpg"
+                alt=""
+                aria-hidden="true"
+                className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transform-none"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/75 to-ink/50" />
+            </div>
             <div className="relative z-10">
-              <h3 className="text-xl sm:text-[22px] font-editorial italic text-ink group-hover:text-white transition-colors duration-300 leading-snug mb-3">
+              <h3 className="text-xl sm:text-[22px] font-editorial italic text-white leading-snug mb-3">
                 What We Release Into the Environment
               </h3>
-              <p className="text-xs sm:text-[13px] text-muted-foreground group-hover:text-white/75 transition-colors duration-300 font-light leading-relaxed">
+              <p className="text-xs sm:text-[13px] text-white/85 font-light leading-relaxed">
                 Textile wastewater effluent, chemical persistence, and industrial disposal determine post-consumer environmental toxicity.
               </p>
             </div>
