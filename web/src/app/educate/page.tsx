@@ -162,9 +162,11 @@ export default function EducateHubPage() {
           {/* Pillar 1: Skin Science */}
           <Link 
             href="/educate/skin-science"
-            className="group bg-paper rounded-xl p-10 border border-border/60 hover:border-mauve/50 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+            className="group relative isolate overflow-hidden bg-paper rounded-xl p-10 border border-border/60 hover:border-mauve/50 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
           >
-            <div>
+            <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: "url('/images/impact-pillar-skin.jpg')" }} />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-paper/95 via-paper/85 to-paper/60" />
+            <div className="relative z-10">
               <div className="flex items-center justify-between mb-8">
                 <span className="text-xs font-bold uppercase tracking-widest text-mauve bg-mauve/10 border border-mauve/20 px-3.5 py-1 rounded-full">
                   Skin Science
@@ -180,7 +182,7 @@ export default function EducateHubPage() {
                 Discover how synthetic fabrics weaken the skin barrier, why breathability matters, and how unblended organic cotton restores natural microclimate balance.
               </p>
             </div>
-            <div className="pt-6 mt-6 border-t border-border/40 text-sm font-medium text-ink group-hover:text-mauve flex items-center gap-2">
+            <div className="relative z-10 pt-6 mt-6 border-t border-border/40 text-sm font-medium text-ink group-hover:text-mauve flex items-center gap-2">
               <span>Read Skin Science guide</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -189,9 +191,11 @@ export default function EducateHubPage() {
           {/* Pillar 2: Natural Dyeing */}
           <Link 
             href="/educate/natural-dyeing"
-            className="group bg-paper rounded-xl p-10 border border-border/60 hover:border-marigold/50 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+            className="group relative isolate overflow-hidden bg-paper rounded-xl p-10 border border-border/60 hover:border-marigold/50 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
           >
-            <div>
+            <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: "url('/images/impact-pillar-natural-dyeing.jpg')" }} />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-paper/95 via-paper/85 to-paper/60" />
+            <div className="relative z-10">
               <div className="flex items-center justify-between mb-8">
                 <span className="text-xs font-bold uppercase tracking-widest text-marigold bg-marigold/10 border border-marigold/20 px-3.5 py-1 rounded-full">
                   Natural Dyeing
@@ -207,7 +211,7 @@ export default function EducateHubPage() {
                 Reviving a 5,000-year heritage of plant-derived colour. Zero petrochemicals, zero synthetic fixatives, and closed-loop non-toxic dye extraction.
               </p>
             </div>
-            <div className="pt-6 mt-6 border-t border-border/40 text-sm font-medium text-ink group-hover:text-marigold flex items-center gap-2">
+            <div className="relative z-10 pt-6 mt-6 border-t border-border/40 text-sm font-medium text-ink group-hover:text-marigold flex items-center gap-2">
               <span>Explore Natural Dyeing guide</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -216,9 +220,11 @@ export default function EducateHubPage() {
           {/* Pillar 3: Certifications */}
           <Link 
             href="/educate/certifications"
-            className="group bg-paper rounded-xl p-10 border border-border/60 hover:border-ink/50 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+            className="group relative isolate overflow-hidden bg-paper rounded-xl p-10 border border-border/60 hover:border-ink/50 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
           >
-            <div>
+            <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: "url('/images/impact-pillar-standards.jpg')" }} />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-paper/95 via-paper/85 to-paper/60" />
+            <div className="relative z-10">
               <div className="flex items-center justify-between mb-8">
                 <span className="text-xs font-bold uppercase tracking-widest text-ink bg-ink/10 border border-ink/20 px-3.5 py-1 rounded-full">
                   Verified Standards
@@ -234,7 +240,7 @@ export default function EducateHubPage() {
                 Full plain-language breakdown of what GOTS, ${SHOW_OEKO_TEX ? "OEKO-TEX Standard 100, " : ""}BRSR corporate conduct, and vegan dye standards cover—and what they don't.
               </p>
             </div>
-            <div className="pt-6 mt-6 border-t border-border/40 text-sm font-medium text-ink group-hover:text-marigold flex items-center gap-2">
+            <div className="relative z-10 pt-6 mt-6 border-t border-border/40 text-sm font-medium text-ink group-hover:text-marigold flex items-center gap-2">
               <span>Review Certifications guide</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -243,9 +249,11 @@ export default function EducateHubPage() {
           {/* Pillar 4: For Doctors */}
           <Link 
             href="/educate/for-doctors"
-            className="group bg-paper rounded-xl p-10 border border-border/60 hover:border-sage/50 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+            className="group relative isolate overflow-hidden bg-paper rounded-xl p-10 border border-border/60 hover:border-sage/50 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
           >
-            <div>
+            <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: "url('/images/impact-pillar-clinicians.jpg')" }} />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-paper/95 via-paper/85 to-paper/60" />
+            <div className="relative z-10">
               <div className="flex items-center justify-between mb-8">
                 <span className="text-xs font-bold uppercase tracking-widest text-sage bg-sage/10 border border-sage/20 px-3.5 py-1 rounded-full">
                   For Clinicians
@@ -261,7 +269,7 @@ export default function EducateHubPage() {
                 Clinical rationale for dermatologists, gynaecologists, and wellness practitioners addressing contact dermatitis, microclimate heat traps, and chemical sensitivities.
               </p>
             </div>
-            <div className="pt-6 mt-6 border-t border-border/40 text-sm font-medium text-ink group-hover:text-sage flex items-center gap-2">
+            <div className="relative z-10 pt-6 mt-6 border-t border-border/40 text-sm font-medium text-ink group-hover:text-sage flex items-center gap-2">
               <span>Enter Clinician Portal</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </div>
