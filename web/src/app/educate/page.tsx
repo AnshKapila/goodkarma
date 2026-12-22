@@ -20,10 +20,10 @@ export const metadata: Metadata = {
     siteName: "Good Karma",
     images: [
       {
-        url: "https://goodkarmabrand.com/images/connecting-skin-nature.png",
+        url: "https://goodkarmabrand.com/images/impact-cotton-background.png",
         width: 1200,
         height: 630,
-        alt: "Good Karma Organic Cotton Field and Botanical Transparency",
+        alt: "A hand gently holding cotton on the plant",
       },
     ],
     locale: "en_US",
@@ -43,7 +43,7 @@ export default function EducateHubPage() {
         <div className="absolute inset-0 bg-ink">
           <div 
             className="absolute inset-0 bg-cover bg-center opacity-65 mix-blend-overlay scale-105 transition-transform duration-1000"
-            style={{ backgroundImage: "url('/images/connecting-skin-nature.png')" }}
+            style={{ backgroundImage: "url('/images/impact-cotton-background.png')" }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
         </div>
